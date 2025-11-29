@@ -1,13 +1,14 @@
 'use client';
 
 import Image from "next/image";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { useHeroStore } from "./(store)/useHeroStore";
 import { Filter, ViewMode, useUiStore } from "./(store)/useUiStore";
 
 export default function Home() {
   const [search, setSearch] = useState("");
+  const [hydrated, setHydrated] = useState(true);
   const heroes = useHeroStore((state) => state.heroes);
   const completedIds = useHeroStore((state) => state.completedIds);
   const toggleCompletion = useHeroStore((state) => state.toggleCompletion);
@@ -16,6 +17,7 @@ export default function Home() {
   const viewMode = useUiStore((state) => state.viewMode);
   const setFilter = useUiStore((state) => state.setFilter);
   const setViewMode = useUiStore((state) => state.setViewMode);
+
 
   const completedCount = useMemo(
     () =>
@@ -88,11 +90,10 @@ export default function Home() {
                   key={key}
                   type="button"
                   onClick={() => setFilter(key)}
-                  className={`rounded-full border px-4 py-2 text-sm font-medium transition ${
-                    isActive
+                  className={`rounded-full border px-4 py-2 text-sm font-medium transition ${isActive
                       ? "border-emerald-600 bg-emerald-50 text-emerald-800 dark:border-emerald-400 dark:bg-emerald-950/60 dark:text-emerald-100"
                       : "border-zinc-200 text-zinc-700 hover:border-emerald-400 hover:text-emerald-800 dark:border-zinc-700 dark:text-zinc-200 dark:hover:text-emerald-100"
-                  }`}
+                    }`}
                 >
                   {key === "all" && "All heroes"}
                   {key === "completed" && "Completed"}
@@ -120,11 +121,10 @@ export default function Home() {
                   key={mode}
                   type="button"
                   onClick={() => setViewMode(mode)}
-                  className={`rounded-full border px-3 py-2 text-xs font-semibold uppercase tracking-wide transition ${
-                    active
+                  className={`rounded-full border px-3 py-2 text-xs font-semibold uppercase tracking-wide transition ${active
                       ? "border-emerald-600 bg-emerald-50 text-emerald-800 dark:border-emerald-400 dark:bg-emerald-950/60 dark:text-emerald-100"
                       : "border-zinc-200 text-zinc-700 hover:border-emerald-400 hover:text-emerald-800 dark:border-zinc-700 dark:text-zinc-200 dark:hover:text-emerald-100"
-                  }`}
+                    }`}
                 >
                   <span className="sr-only">
                     {mode === "grid" ? "Grid view" : "List view"}
@@ -159,7 +159,23 @@ export default function Home() {
           </div>
         </section>
 
-        {viewMode === "grid" ? (
+        {!hydrated && (
+          <div className="flex min-h-[60vh] items-center justify-center">
+            <div className="flex flex-col items-center gap-4 rounded-2xl border border-dashed border-zinc-300 bg-white px-10 py-8 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+              <div className="h-12 w-12 animate-spin rounded-full border-4 border-emerald-500 border-t-transparent" />
+              <div className="flex flex-col items-center gap-2 text-sm text-zinc-600 dark:text-zinc-300">
+                <span className="font-semibold text-emerald-700 dark:text-emerald-200">
+                  Loading your hero progress…
+                </span>
+                <span className="text-xs text-zinc-500 dark:text-zinc-400">
+                  Hang tight while we restore filters and completion status.
+                </span>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {hydrated && viewMode === "grid" ? (
           <section className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5">
             {filteredHeroes.map((hero) => {
               const isDone = Boolean(completedIds[hero.id]);
@@ -169,11 +185,10 @@ export default function Home() {
                   type="button"
                   aria-pressed={isDone}
                   onClick={() => toggleCompletion(hero.id)}
-                  className={`flex h-full flex-col items-start gap-2 rounded-xl border p-3 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-emerald-500 dark:border-zinc-800 ${
-                    isDone
+                  className={`flex h-full flex-col items-start gap-2 rounded-xl border p-3 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-emerald-500 dark:border-zinc-800 ${isDone
                       ? "border-emerald-200 bg-emerald-50 text-emerald-900 dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-emerald-50"
                       : "border-zinc-200 bg-white text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-50"
-                  }`}
+                    }`}
                 >
                   <div className="relative h-24 w-full overflow-hidden rounded-lg border border-zinc-200 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-800">
                     <Image
@@ -190,11 +205,10 @@ export default function Home() {
                       {hero.name}
                     </h2>
                     <span
-                      className={`rounded-full px-2 py-1 text-[11px] font-semibold uppercase tracking-wide ${
-                        isDone
+                      className={`rounded-full px-2 py-1 text-[11px] font-semibold uppercase tracking-wide ${isDone
                           ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-100"
                           : "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200"
-                      }`}
+                        }`}
                     >
                       {isDone ? "Done" : "Todo"}
                     </span>
@@ -208,7 +222,7 @@ export default function Home() {
               </div>
             )}
           </section>
-        ) : (
+        ) : hydrated ? (
           <section className="flex flex-col gap-2">
             {filteredHeroes.map((hero) => {
               const isDone = Boolean(completedIds[hero.id]);
@@ -218,11 +232,10 @@ export default function Home() {
                   type="button"
                   aria-pressed={isDone}
                   onClick={() => toggleCompletion(hero.id)}
-                  className={`flex items-center gap-3 rounded-lg border p-2 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-emerald-500 dark:border-zinc-800 ${
-                    isDone
+                  className={`flex items-center gap-3 rounded-lg border p-2 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-emerald-500 dark:border-zinc-800 ${isDone
                       ? "border-emerald-200 bg-emerald-50 text-emerald-900 dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-emerald-50"
                       : "border-zinc-200 bg-white text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-50"
-                  }`}
+                    }`}
                 >
                   <div className="relative h-12 w-12 overflow-hidden rounded-md border border-zinc-200 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-800">
                     <Image
@@ -239,11 +252,10 @@ export default function Home() {
                       {hero.name}
                     </h2>
                     <span
-                      className={`rounded-full px-2 py-1 text-[11px] font-semibold uppercase tracking-wide ${
-                        isDone
+                      className={`rounded-full px-2 py-1 text-[11px] font-semibold uppercase tracking-wide ${isDone
                           ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-100"
                           : "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200"
-                      }`}
+                        }`}
                     >
                       {isDone ? "Done" : "Todo"}
                     </span>
@@ -257,7 +269,7 @@ export default function Home() {
               </div>
             )}
           </section>
-        )}
+        ) : null}
       </main>
     </div>
   );
