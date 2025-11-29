@@ -1,5 +1,6 @@
 'use client';
 
+import { LayoutGrid, List } from "lucide-react";
 import { ChangeEvent } from "react";
 
 import { Filter, ViewMode } from "../_store/useUiStore";
@@ -75,28 +76,13 @@ export function HeroControls({
                 {mode === "grid" ? "Grid view" : "List view"}
               </span>
               {mode === "grid" ? (
-                <svg
+                <LayoutGrid
                   aria-hidden="true"
-                  className="h-4 w-4"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                >
-                  <rect x="4" y="4" width="7" height="7" rx="1" />
-                  <rect x="13" y="4" width="7" height="7" rx="1" />
-                  <rect x="4" y="13" width="7" height="7" rx="1" />
-                  <rect x="13" y="13" width="7" height="7" rx="1" />
-                </svg>
+                  className="h-4 w-4 text-current"
+                  strokeWidth={2.2}
+                />
               ) : (
-                <svg
-                  aria-hidden="true"
-                  className="h-4 w-4"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                >
-                  <rect x="4" y="6" width="16" height="2.6" rx="1" />
-                  <rect x="4" y="11" width="16" height="2.6" rx="1" />
-                  <rect x="4" y="16" width="16" height="2.6" rx="1" />
-                </svg>
+                <List aria-hidden="true" className="h-4 w-4 text-current" strokeWidth={2.2} />
               )}
             </button>
           );

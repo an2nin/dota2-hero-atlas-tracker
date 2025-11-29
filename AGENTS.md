@@ -19,6 +19,7 @@
 ## Coding Style & Naming Conventions
 - Language: TypeScript with `"strict": true`; favor explicit props/types and `const`/`readonly`.
 - Components/files: PascalCase for React components; `page.tsx`/`layout.tsx` reserved for route entries. Shared UI/utilities under `app/(components|lib)`; camelCase when not components.
+- Icons: Use `lucide-react` components for icons; avoid ad-hoc SVGs unless a Lucide glyph is unavailable.
 - Styling: Tailwind-first; extend tokens in `globals.css`; keep colors aligned to `--background`/`--foreground`.
 - Formatting: Follow ESLint; no Prettier, use 2-space indent, trailing commas where allowed, avoid unused imports/vars.
 

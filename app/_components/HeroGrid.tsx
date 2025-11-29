@@ -1,5 +1,6 @@
 'use client';
 
+import { Check, Clock3 } from "lucide-react";
 import Image from "next/image";
 
 import type { Hero } from "../_constants/heroes";
@@ -45,24 +46,13 @@ export function HeroGrid({ heroes, completedIds, onToggle }: Props) {
                 }`}
               >
                 {isDone ? (
-                  <svg
-                    aria-hidden="true"
-                    className="h-4 w-4"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                  >
-                    <path d="M9.4 16.2 5.7 12.5a1 1 0 0 1 1.4-1.4l2.3 2.3 7.5-7.5a1 1 0 0 1 1.4 1.4l-8.2 8.2a1 1 0 0 1-1.4 0Z" />
-                  </svg>
+                  <Check aria-hidden="true" className="h-4 w-4 text-emerald-700 dark:text-emerald-100" />
                 ) : (
-                  <svg
+                  <Clock3
                     aria-hidden="true"
-                    className="h-4 w-4"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                  >
-                    <circle cx="12" cy="12" r="9" opacity="0.2" />
-                    <path d="M12 6.5a1 1 0 0 1 1 1v3.7l2.4 1.4a1 1 0 1 1-1 1.8l-3-1.7a1 1 0 0 1-.5-.9V7.5a1 1 0 0 1 1-1Z" />
-                  </svg>
+                    className="h-4 w-4 text-zinc-600 dark:text-zinc-200"
+                    strokeWidth={2.3}
+                  />
                 )}
               </span>
             </div>

@@ -1,5 +1,7 @@
 'use client';
 
+import { RotateCcw } from 'lucide-react';
+
 type Props = {
   completedCount: number;
   totalHeroes: number;
@@ -58,31 +60,7 @@ export function HeroHeader({
           onClick={onReset}
           className="inline-flex items-center gap-2 rounded-full border border-emerald-200/80 bg-emerald-50 px-3.5 py-2 text-sm font-semibold text-emerald-800 shadow-[0_6px_16px_rgba(16,185,129,0.14)] transition hover:-translate-y-0.5 hover:bg-emerald-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500 dark:border-emerald-700/50 dark:bg-emerald-950/60 dark:text-emerald-100 dark:hover:bg-emerald-900"
         >
-          <svg
-            aria-hidden
-            viewBox="0 0 20 20"
-            fill="none"
-            className="h-4 w-4 stroke-[1.5] text-emerald-600 dark:text-emerald-300"
-          >
-            <path
-              d="M5 8H2V5"
-              stroke="currentColor"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-            <path
-              d="M2 8c.5-1.5 2-4 6-4 3.981 0 6 3.134 6 6m0 3h3v3"
-              stroke="currentColor"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-            <path
-              d="M17 13c-.5 1.5-2 4-6 4-1.934 0-3.398-.665-4.43-1.626"
-              stroke="currentColor"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
+          <RotateCcw className="h-4 w-4 text-emerald-600 dark:text-emerald-300" aria-hidden />
           Reset progress
         </button>
       </div>
