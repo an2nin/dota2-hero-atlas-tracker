@@ -1,6 +1,6 @@
 'use client';
 
-import { RotateCcw } from 'lucide-react';
+import { Eraser, RotateCcw } from 'lucide-react';
 
 type Props = {
   completedCount: number;
@@ -15,6 +15,15 @@ export function HeroHeader({
   completionPercent,
   onReset,
 }: Props) {
+  const handleReset = () => {
+    const confirmed = window.confirm(
+      "Reset all progress? This will clear your completed heroes."
+    );
+    if (confirmed) {
+      onReset();
+    }
+  };
+
   return (
     <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
       <div>
@@ -61,11 +70,10 @@ export function HeroHeader({
         <div className="col-span-2">
           <button
             type="button"
-            onClick={onReset}
-            className="h-full gap-2 rounded-xl border border-emerald-200/80 bg-emerald-50 px-3.5 py-2 text-sm font-semibold text-emerald-800 shadow-[0_6px_16px_rgba(16,185,129,0.14)] transition hover:-translate-y-0.5 hover:bg-emerald-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500 dark:border-emerald-700/50 dark:bg-emerald-950/60 dark:text-emerald-100 dark:hover:bg-emerald-900"
+            onClick={handleReset}
+            className="inline-flex h-full w-full items-center justify-center gap-2 rounded-xl border border-red-200/80 bg-red-50 px-3.5 py-2 text-sm font-semibold text-red-800 shadow-[0_6px_16px_rgba(239,68,68,0.18)] transition hover:-translate-y-0.5 hover:bg-red-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500 dark:border-red-700/50 dark:bg-red-950/60 dark:text-red-100 dark:hover:bg-red-900"
           >
-            <RotateCcw className="h-4 w-4 text-emerald-600 dark:text-emerald-300" aria-hidden />
-            Reset progress
+            <Eraser className="h-4 w-4 text-red-600 dark:text-red-300" aria-hidden />
           </button>
         </div>
       </div>
