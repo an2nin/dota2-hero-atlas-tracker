@@ -12,20 +12,19 @@ import { useUiStore } from "./_store/useUiStore";
 
 export default function Home() {
   const [search, setSearch] = useState("");
-  const [hydrated, setHydrated] = useState(
-    () =>
-      useHeroStore.persist.hasHydrated() && useUiStore.persist.hasHydrated(),
-  );
+  const [hydrated, setHydrated] = useState(false);
 
-  const heroes = useHeroStore((state) => state.heroes);
-  const completedIds = useHeroStore((state) => state.completedIds);
-  const toggleCompletion = useHeroStore((state) => state.toggleCompletion);
-  const resetProgress = useHeroStore((state) => state.resetProgress);
+  const heroStore = useHeroStore(state => state);
+  const uiStore = useUiStore(state => state);
 
-  const filter = useUiStore((state) => state.filter);
-  const viewMode = useUiStore((state) => state.viewMode);
-  const setFilter = useUiStore((state) => state.setFilter);
-  const setViewMode = useUiStore((state) => state.setViewMode);
+  const { heroes, completedIds, toggleCompletion, resetProgress, hasHydrated: heroHasHydrated } = heroStore;
+  const { filter, viewMode, setFilter, setViewMode, hasHydrated: uiHasHydrated } = uiStore;
+
+  useEffect(() => {
+    if (heroHasHydrated && uiHasHydrated) {
+      setHydrated(true);
+    }
+  }, [uiHasHydrated, heroHasHydrated]);
 
   const completedCount = useMemo(
     () =>
@@ -61,37 +60,39 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-zinc-50 px-6 py-12 text-zinc-900 dark:bg-black dark:text-zinc-50">
       <main className="mx-auto flex w-full max-w-5xl flex-col gap-8">
-        <HeroHeader
-          completedCount={completedCount}
-          totalHeroes={heroes.length}
-          completionPercent={completionPercent}
-          onReset={resetProgress}
-        />
+        {hydrated ? (
+          <>
+            <HeroHeader
+              completedCount={completedCount}
+              totalHeroes={heroes.length}
+              completionPercent={completionPercent}
+              onReset={resetProgress}
+            />
 
-        <HeroControls
-          filter={filter}
-          viewMode={viewMode}
-          search={search}
-          onSearchChange={setSearch}
-          onSetFilter={setFilter}
-          onSetViewMode={setViewMode}
-        />
+            <HeroControls
+              filter={filter}
+              viewMode={viewMode}
+              search={search}
+              onSearchChange={setSearch}
+              onSetFilter={setFilter}
+              onSetViewMode={setViewMode}
+            />
 
-        {!hydrated && <HeroLoading />}
-
-        {hydrated && viewMode === "grid" ? (
-          <HeroGrid
-            heroes={filteredHeroes}
-            completedIds={completedIds}
-            onToggle={toggleCompletion}
-          />
-        ) : hydrated ? (
-          <HeroList
-            heroes={filteredHeroes}
-            completedIds={completedIds}
-            onToggle={toggleCompletion}
-          />
-        ) : null}
+            {viewMode === "grid" ? (
+              <HeroGrid
+                heroes={filteredHeroes}
+                completedIds={completedIds}
+                onToggle={toggleCompletion}
+              />
+            ) : (
+              <HeroList
+                heroes={filteredHeroes}
+                completedIds={completedIds}
+                onToggle={toggleCompletion}
+              />
+            )}
+          </>
+        ) : <HeroLoading />}
       </main>
     </div>
   );

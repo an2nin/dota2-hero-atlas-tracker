@@ -40,6 +40,7 @@ export const useUiStore = create<UiState>()(
         typeof window !== "undefined" ? localStorage : fallbackStorage,
       ),
       partialize: (state) => ({ filter: state.filter, viewMode: state.viewMode }),
+      onRehydrateStorage: () => (state) => state?.setHasHydrated(true),
     },
   ),
 );

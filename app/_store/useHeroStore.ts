@@ -47,6 +47,7 @@ export const useHeroStore = create<HeroState>()(
         typeof window !== "undefined" ? localStorage : fallbackStorage,
       ),
       partialize: (state) => ({ completedIds: state.completedIds }),
+      onRehydrateStorage: () => (state) => state?.setHasHydrated(true),
     },
   ),
 );
