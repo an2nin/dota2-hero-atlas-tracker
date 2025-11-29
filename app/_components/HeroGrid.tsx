@@ -36,18 +36,38 @@ export function HeroGrid({ heroes, completedIds, onToggle }: Props) {
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 priority
               />
+              <span
+                aria-label={isDone ? "Completed" : "Pending"}
+                className={`absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full shadow-sm ring-1 ${
+                  isDone
+                    ? "bg-emerald-50 text-emerald-700 ring-emerald-500/50 dark:bg-emerald-900/80 dark:text-emerald-100 dark:ring-emerald-500/60"
+                    : "bg-white/90 text-zinc-600 ring-zinc-200 dark:bg-black/60 dark:text-zinc-200 dark:ring-zinc-700"
+                }`}
+              >
+                {isDone ? (
+                  <svg
+                    aria-hidden="true"
+                    className="h-4 w-4"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                  >
+                    <path d="M9.4 16.2 5.7 12.5a1 1 0 0 1 1.4-1.4l2.3 2.3 7.5-7.5a1 1 0 0 1 1.4 1.4l-8.2 8.2a1 1 0 0 1-1.4 0Z" />
+                  </svg>
+                ) : (
+                  <svg
+                    aria-hidden="true"
+                    className="h-4 w-4"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                  >
+                    <circle cx="12" cy="12" r="9" opacity="0.2" />
+                    <path d="M12 6.5a1 1 0 0 1 1 1v3.7l2.4 1.4a1 1 0 1 1-1 1.8l-3-1.7a1 1 0 0 1-.5-.9V7.5a1 1 0 0 1 1-1Z" />
+                  </svg>
+                )}
+              </span>
             </div>
             <div className="flex w-full items-center justify-between gap-2">
               <h2 className="truncate text-sm font-semibold">{hero.name}</h2>
-              <span
-                className={`rounded-full px-2 py-1 text-[11px] font-semibold uppercase tracking-wide ${
-                  isDone
-                    ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-100"
-                    : "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200"
-                }`}
-              >
-                {isDone ? "Done" : "Todo"}
-              </span>
             </div>
           </button>
         );
