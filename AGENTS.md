@@ -3,7 +3,7 @@
 ## Project Structure & Module Organization
 - `app/`: Next.js App Router entry; `layout.tsx` holds the shell/metadata, `page.tsx` renders the hero tracker UI, `globals.css` defines Tailwind v4 base styles and theme tokens.
 - `public/`: Static assets (hero art, logos, screenshots) served at `/`.
-- Root configs: `next.config.ts`, `postcss.config.mjs`, `eslint.config.mjs`, `tsconfig.json`, `package.json`. Path alias `@/*` maps to repo root; add features under `app/` by route/feature.
+- Root configs: `next.config.ts`, `postcss.config.mjs`, `eslint.config.mjs`, `tsconfig.json`, `package.json`. Path alias `@/*` maps to repo root; add features under `app/` by route/feature. Non-route folders under `app/` should be prefixed with `_` (e.g., `_components`, `_store`, `_constants`) to avoid routing.
 
 ## Domain & State Management
 - Purpose: Track Dota 2 event progress by marking heroes as completed or pending.

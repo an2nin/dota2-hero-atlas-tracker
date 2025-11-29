@@ -5,7 +5,7 @@ import {
   persist,
 } from "zustand/middleware";
 
-import { heroes as defaultHeroes, type Hero } from "../constants/heroes";
+import { heroes as defaultHeroes, type Hero } from "../_constants/heroes";
 
 type HeroState = {
   heroes: Hero[];

@@ -3,12 +3,15 @@
 import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
 
-import { useHeroStore } from "./(store)/useHeroStore";
-import { Filter, ViewMode, useUiStore } from "./(store)/useUiStore";
+import { useHeroStore } from "./_store/useHeroStore";
+import { Filter, ViewMode, useUiStore } from "./_store/useUiStore";
 
 export default function Home() {
   const [search, setSearch] = useState("");
-  const [hydrated, setHydrated] = useState(true);
+  const [hydrated, setHydrated] = useState(
+    () =>
+      useHeroStore.persist.hasHydrated() && useUiStore.persist.hasHydrated(),
+  );
   const heroes = useHeroStore((state) => state.heroes);
   const completedIds = useHeroStore((state) => state.completedIds);
   const toggleCompletion = useHeroStore((state) => state.toggleCompletion);
@@ -17,7 +20,6 @@ export default function Home() {
   const viewMode = useUiStore((state) => state.viewMode);
   const setFilter = useUiStore((state) => state.setFilter);
   const setViewMode = useUiStore((state) => state.setViewMode);
-
 
   const completedCount = useMemo(
     () =>
