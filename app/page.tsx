@@ -6,6 +6,7 @@ import { HeroControls } from "./_components/HeroControls";
 import { HeroGrid } from "./_components/HeroGrid";
 import { HeroHeader } from "./_components/HeroHeader";
 import { HeroLoading } from "./_components/HeroLoading";
+import { getMaterialRarity, type MaterialRarity } from "./_constants/materials";
 import { useHeroStore } from "./_store/useHeroStore";
 import { useUiStore } from "./_store/useUiStore";
 
@@ -53,8 +54,12 @@ export default function Home() {
       });
     });
     return Array.from(map.entries())
-      .map(([name, image]) => ({ name, image }))
-      .sort((a, b) => a.name.localeCompare(b.name));
+      .map(([name, image]) => ({ name, image, rarity: getMaterialRarity(name) }))
+      .sort((a, b) => {
+        const order: Record<MaterialRarity, number> = { uncommon: 0, common: 1, rare: 2 };
+        if (order[a.rarity] !== order[b.rarity]) return order[a.rarity] - order[b.rarity];
+        return a.name.localeCompare(b.name);
+      });
   }, [heroes]);
 
   const filteredHeroes = useMemo(() => {

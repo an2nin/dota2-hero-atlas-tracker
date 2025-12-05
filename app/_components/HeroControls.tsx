@@ -4,11 +4,13 @@ import { Info, Square } from "lucide-react";
 import Image from "next/image";
 import { ChangeEvent } from "react";
 
+import { MaterialRarity } from "../_constants/materials";
 import { Filter, ViewMode } from "../_store/useUiStore";
 
 type RewardOption = {
   name: string;
   image: string;
+  rarity: MaterialRarity;
 };
 
 type Props = {
@@ -36,6 +38,23 @@ export function HeroControls({
   onClearRewards,
   onSetViewMode,
 }: Props) {
+  const rarityStyles: Record<MaterialRarity, string> = {
+    common: "border-zinc-200 bg-white hover:border-emerald-300 dark:border-zinc-700 dark:bg-zinc-900",
+    uncommon: "border-blue-200 bg-white hover:border-blue-300 dark:border-blue-900/60 dark:bg-zinc-900",
+    rare: "border-amber-300 bg-white hover:border-amber-400 dark:border-amber-800 dark:bg-zinc-900",
+  };
+
+  const groupedRewards: Record<MaterialRarity, RewardOption[]> = {
+    common: [],
+    uncommon: [],
+    rare: [],
+  };
+  availableRewards.forEach((reward) => {
+    groupedRewards[reward.rarity].push(reward);
+  });
+
+  const groupOrder: MaterialRarity[] = ["uncommon", "common", "rare"];
+
   return (
     <section className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -114,30 +133,43 @@ export function HeroControls({
             </button>
           )}
         </div>
-        <div className="flex flex-wrap gap-2">
-          {availableRewards.map((reward) => {
-            const active = selectedRewards.includes(reward.name);
+        <div className="flex flex-col gap-3">
+          {groupOrder.map((rarity) => {
+            const items = groupedRewards[rarity];
+            if (!items.length) return null;
             return (
-              <button
-                key={reward.name}
-                type="button"
-                onClick={() => onToggleReward(reward.name)}
-                aria-pressed={active}
-                className={`flex items-center gap-2 rounded-full border px-2 py-1 pr-3 text-xs font-medium transition ${
-                  active
-                    ? "border-emerald-500/80 bg-white shadow-sm dark:border-emerald-600 dark:bg-emerald-900/60"
-                    : "border-zinc-200 bg-white hover:border-emerald-400 dark:border-zinc-700 dark:bg-zinc-900 dark:hover:border-emerald-500/80"
-                }`}
-              >
-                <Image
-                  src={reward.image}
-                  alt={reward.name}
-                  width={24}
-                  height={24}
-                  className="h-6 w-6 rounded-full object-contain"
-                />
-                <span className="whitespace-nowrap">{reward.name}</span>
-              </button>
+              <div key={rarity} className="flex flex-col gap-2">
+                <p className="text-[11px] font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-200">
+                  {rarity}
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {items.map((reward) => {
+                    const active = selectedRewards.includes(reward.name);
+                    return (
+                      <button
+                        key={reward.name}
+                        type="button"
+                        onClick={() => onToggleReward(reward.name)}
+                        aria-pressed={active}
+                        className={`flex items-center gap-2 rounded-full border px-2 py-1 pr-3 text-xs font-medium transition ${
+                          active
+                            ? "border-emerald-500/80 bg-white shadow-sm dark:border-emerald-600 dark:bg-emerald-900/60"
+                            : rarityStyles[reward.rarity]
+                        }`}
+                      >
+                        <Image
+                          src={reward.image}
+                          alt={reward.name}
+                          width={24}
+                          height={24}
+                          className="h-6 w-6 rounded-full object-contain"
+                        />
+                        <span className="whitespace-nowrap">{reward.name}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
             );
           })}
         </div>
