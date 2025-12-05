@@ -65,17 +65,19 @@ export const useUiStore = create<UiState>()(
         advancedFiltersEnabled: state.advancedFiltersEnabled,
       }),
       onRehydrateStorage: () => (state) => state?.setHasHydrated(true),
-      migrate: (state) => {
-        if (!state) return state;
-        const rewardFilters = Array.isArray(state.rewardFilters)
+      migrate: (persistedState: unknown) => {
+        if (!persistedState) return persistedState;
+        const state = persistedState as Partial<UiState>;
+        const rewardFilters = Array.isArray(state?.rewardFilters)
           ? state.rewardFilters
           : [];
         const validFilters: Filter[] = ["all", "completed", "pending"];
-        const filter = validFilters.includes(state.filter as Filter)
-          ? (state.filter as Filter)
-          : "all";
+        const filter =
+          state?.filter && validFilters.includes(state.filter)
+            ? state.filter
+            : "all";
         const advancedFiltersEnabled =
-          typeof state.advancedFiltersEnabled === "boolean"
+          typeof state?.advancedFiltersEnabled === "boolean"
             ? state.advancedFiltersEnabled
             : true;
         return {
