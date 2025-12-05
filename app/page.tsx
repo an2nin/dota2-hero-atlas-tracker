@@ -16,7 +16,16 @@ export default function Home() {
   const uiStore = useUiStore(state => state);
 
   const { heroes, completedIds, toggleCompletion, resetProgress, hasHydrated: heroHasHydrated } = heroStore;
-  const { filter, viewMode, setFilter, setViewMode, hasHydrated: uiHasHydrated } = uiStore;
+  const {
+    filter,
+    viewMode,
+    rewardFilters,
+    setFilter,
+    setViewMode,
+    toggleRewardFilter,
+    clearRewardFilters,
+    hasHydrated: uiHasHydrated,
+  } = uiStore;
 
   const hydrated = heroHasHydrated && uiHasHydrated;
 
@@ -34,6 +43,20 @@ export default function Home() {
     return Math.round((completedCount / heroes.length) * 100);
   }, [completedCount, heroes.length]);
 
+  const rewardOptions = useMemo(() => {
+    const map = new Map<string, string>();
+    heroes.forEach((hero) => {
+      hero.rewards.forEach((reward) => {
+        if (!map.has(reward.name)) {
+          map.set(reward.name, reward.image);
+        }
+      });
+    });
+    return Array.from(map.entries())
+      .map(([name, image]) => ({ name, image }))
+      .sort((a, b) => a.name.localeCompare(b.name));
+  }, [heroes]);
+
   const filteredHeroes = useMemo(() => {
     const needle = search.trim().toLowerCase();
     return heroes.filter((hero) => {
@@ -47,9 +70,14 @@ export default function Home() {
         !needle ||
         hero.name.toLowerCase().includes(needle) ||
         hero.id.includes(needle);
-      return matchesStatus && matchesText;
+      const matchesRewards =
+        rewardFilters.length === 0 ||
+        rewardFilters.every((reward) =>
+          hero.rewards.some((heroReward) => heroReward.name === reward),
+        );
+      return matchesStatus && matchesText && matchesRewards;
     });
-  }, [heroes, completedIds, filter, search]);
+  }, [heroes, completedIds, filter, rewardFilters, search]);
 
   return (
     <div className="min-h-screen bg-zinc-50 px-6 py-12 text-zinc-900 dark:bg-black dark:text-zinc-50">
@@ -67,8 +95,12 @@ export default function Home() {
               filter={filter}
               viewMode={viewMode}
               search={search}
+              selectedRewards={rewardFilters}
+              availableRewards={rewardOptions}
               onSearchChange={setSearch}
               onSetFilter={setFilter}
+              onToggleReward={toggleRewardFilter}
+              onClearRewards={clearRewardFilters}
               onSetViewMode={setViewMode}
             />
 
