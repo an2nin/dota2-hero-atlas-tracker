@@ -56,7 +56,7 @@ export default function Home() {
     return Array.from(map.entries())
       .map(([name, image]) => ({ name, image, rarity: getMaterialRarity(name) }))
       .sort((a, b) => {
-        const order: Record<MaterialRarity, number> = { uncommon: 0, common: 1, rare: 2 };
+        const order: Record<MaterialRarity, number> = { common: 0, uncommon: 1, rare: 2 };
         if (order[a.rarity] !== order[b.rarity]) return order[a.rarity] - order[b.rarity];
         return a.name.localeCompare(b.name);
       });

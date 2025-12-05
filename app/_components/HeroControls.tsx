@@ -53,7 +53,7 @@ export function HeroControls({
     groupedRewards[reward.rarity].push(reward);
   });
 
-  const groupOrder: MaterialRarity[] = ["uncommon", "common", "rare"];
+  const groupOrder: MaterialRarity[] = ["common", "uncommon", "rare"];
 
   return (
     <section className="flex flex-col gap-4">
