@@ -221,6 +221,8 @@ export function HeroControls({
                             active
                               ? "border-emerald-500/80 bg-white shadow-sm dark:border-emerald-600 dark:bg-emerald-900/60"
                               : rarityStyles[reward.rarity]
+                          } ${
+                            reward.rarity === "rare" ? "rare-sparkle" : ""
                           }`}
                         >
                           <Image

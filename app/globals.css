@@ -24,3 +24,36 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Subtle shimmer for rare reward chips */
+.rare-sparkle {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.rare-sparkle::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.45), transparent 35%),
+    radial-gradient(circle at 70% 60%, rgba(255, 215, 141, 0.4), transparent 35%),
+    linear-gradient(120deg, transparent 35%, rgba(255, 255, 255, 0.35), transparent 65%);
+  transform: translateX(-120%);
+  animation: rareSparkle 3s ease-in-out infinite;
+  opacity: 0.9;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+@keyframes rareSparkle {
+  0% {
+    transform: translateX(-120%) rotate(-4deg);
+  }
+  50% {
+    transform: translateX(0%) rotate(2deg);
+  }
+  100% {
+    transform: translateX(120%) rotate(-4deg);
+  }
+}
