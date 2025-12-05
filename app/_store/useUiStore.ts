@@ -6,7 +6,7 @@ import {
 } from "zustand/middleware";
 
 export type Filter = "all" | "completed" | "pending";
-export type ViewMode = "grid" | "list";
+export type ViewMode = "basic" | "detailed";
 
 type UiState = {
   filter: Filter;
@@ -27,7 +27,7 @@ export const useUiStore = create<UiState>()(
   persist(
     (set) => ({
       filter: "all",
-      viewMode: "grid",
+      viewMode: "basic",
       hasHydrated: false,
       setHasHydrated: (hasHydrated) => set({ hasHydrated }),
       setFilter: (filter) => set({ filter }),
@@ -35,12 +35,22 @@ export const useUiStore = create<UiState>()(
     }),
     {
       name: "hero-atlas-ui",
-      version: 1,
+      version: 2,
       storage: createJSONStorage(() =>
         typeof window !== "undefined" ? localStorage : fallbackStorage,
       ),
       partialize: (state) => ({ filter: state.filter, viewMode: state.viewMode }),
       onRehydrateStorage: () => (state) => state?.setHasHydrated(true),
+      migrate: (state) => {
+        if (!state) return state;
+        const viewMode =
+          state.viewMode === "list"
+            ? "detailed"
+            : state.viewMode === "grid"
+              ? "basic"
+              : state.viewMode;
+        return { ...state, viewMode };
+      },
     },
   ),
 );

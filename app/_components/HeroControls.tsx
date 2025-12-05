@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import { LayoutGrid, List } from "lucide-react";
+import { Info, Square } from "lucide-react";
 import { ChangeEvent } from "react";
 
 import { Filter, ViewMode } from "../_store/useUiStore";
@@ -59,31 +59,25 @@ export function HeroControls({
           }
           className="h-10 rounded-lg border border-zinc-300 bg-white px-3 text-sm text-zinc-900 shadow-inner transition focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
         />
-        {(["grid", "list"] as ViewMode[]).map((mode) => {
+        {(["basic", "detailed"] as ViewMode[]).map((mode) => {
           const active = viewMode === mode;
           return (
             <button
               key={mode}
               type="button"
               onClick={() => onSetViewMode(mode)}
-              className={`rounded-full border px-3 py-2 text-xs font-semibold uppercase tracking-wide transition ${
+              className={`inline-flex items-center gap-2 rounded-full border px-3 py-2 text-xs font-semibold uppercase tracking-wide transition ${
                 active
                   ? "border-emerald-600 bg-emerald-50 text-emerald-800 dark:border-emerald-400 dark:bg-emerald-950/60 dark:text-emerald-100"
                   : "border-zinc-200 text-zinc-700 hover:border-emerald-400 hover:text-emerald-800 dark:border-zinc-700 dark:text-zinc-200 dark:hover:text-emerald-100"
               }`}
             >
-              <span className="sr-only">
-                {mode === "grid" ? "Grid view" : "List view"}
-              </span>
-              {mode === "grid" ? (
-                <LayoutGrid
-                  aria-hidden="true"
-                  className="h-4 w-4 text-current"
-                  strokeWidth={2.2}
-                />
+              {mode === "basic" ? (
+                <Square aria-hidden="true" className="h-4 w-4 text-current" strokeWidth={2.2} />
               ) : (
-                <List aria-hidden="true" className="h-4 w-4 text-current" strokeWidth={2.2} />
+                <Info aria-hidden="true" className="h-4 w-4 text-current" strokeWidth={2.2} />
               )}
+              <span>{mode === "basic" ? "Basic" : "Detailed"}</span>
             </button>
           );
         })}

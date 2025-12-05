@@ -9,9 +9,10 @@ type Props = {
   heroes: Hero[];
   completedIds: Record<string, boolean>;
   onToggle: (id: string) => void;
+  showRewards: boolean;
 };
 
-export function HeroGrid({ heroes, completedIds, onToggle }: Props) {
+export function HeroGrid({ heroes, completedIds, onToggle, showRewards }: Props) {
   return (
     <section className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5">
       {heroes.map((hero) => {
@@ -59,6 +60,28 @@ export function HeroGrid({ heroes, completedIds, onToggle }: Props) {
             <div className="flex w-full items-center justify-between gap-2">
               <h2 className="truncate text-sm font-semibold">{hero.name}</h2>
             </div>
+            {showRewards && hero.rewards.length > 0 && (
+              <div className="flex w-full flex-wrap gap-2">
+                {hero.rewards.map((reward) => (
+                  <div
+                    key={`${hero.id}-${reward.name}`}
+                    className="flex items-center gap-2 rounded-full bg-zinc-100 px-2 py-1 text-xs text-zinc-700 ring-1 ring-zinc-200 dark:bg-zinc-800 dark:text-zinc-200 dark:ring-zinc-700"
+                  >
+                    <Image
+                      src={reward.image}
+                      alt={reward.name}
+                      width={24}
+                      height={24}
+                      className="h-5 w-5 object-contain"
+                    />
+                    <span className="whitespace-nowrap font-semibold">{reward.quantity}x</span>
+                    <span className="whitespace-nowrap text-[11px] font-medium text-zinc-600 dark:text-zinc-300">
+                      {reward.name}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
           </button>
         );
       })}

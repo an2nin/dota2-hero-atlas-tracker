@@ -5,7 +5,6 @@ import { useMemo, useState } from "react";
 import { HeroControls } from "./_components/HeroControls";
 import { HeroGrid } from "./_components/HeroGrid";
 import { HeroHeader } from "./_components/HeroHeader";
-import { HeroList } from "./_components/HeroList";
 import { HeroLoading } from "./_components/HeroLoading";
 import { useHeroStore } from "./_store/useHeroStore";
 import { useUiStore } from "./_store/useUiStore";
@@ -73,19 +72,12 @@ export default function Home() {
               onSetViewMode={setViewMode}
             />
 
-            {viewMode === "grid" ? (
-              <HeroGrid
-                heroes={filteredHeroes}
-                completedIds={completedIds}
-                onToggle={toggleCompletion}
-              />
-            ) : (
-              <HeroList
-                heroes={filteredHeroes}
-                completedIds={completedIds}
-                onToggle={toggleCompletion}
-              />
-            )}
+            <HeroGrid
+              heroes={filteredHeroes}
+              completedIds={completedIds}
+              onToggle={toggleCompletion}
+              showRewards={viewMode === "detailed"}
+            />
           </>
         ) : <HeroLoading />}
       </main>
