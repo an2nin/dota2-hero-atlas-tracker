@@ -1,6 +1,7 @@
 export type HeroReward = {
   name: string;
   quantity: number;
+  image: string;
 };
 
 export type Hero = {
@@ -11,11 +12,24 @@ export type Hero = {
   skin: string | null;
 };
 
-export const heroes: Hero[] = [
+type HeroRewardInput = Omit<HeroReward, "image">;
+type HeroInput = Omit<Hero, "image" | "rewards"> & { rewards: HeroRewardInput[] };
+
+const slugify = (value: string) =>
+  value
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, "-");
+
+const heroImageOverrides: Record<string, string> = {
+  "radiant-creeps": "radiant-creep",
+  "dire-creeps": "dire-creep",
+};
+
+const heroData: HeroInput[] = [
   {
     id: "abaddon",
     name: "Abaddon",
-    image: "https://liquipedia.net/commons/images/thumb/9/9c/Dota_2_Monster_Hunter_codex_abaddon_gameasset.png/300px-Dota_2_Monster_Hunter_codex_abaddon_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Fur", quantity: 1 },
@@ -28,7 +42,6 @@ export const heroes: Hero[] = [
   {
     id: "alchemist",
     name: "Alchemist",
-    image: "https://liquipedia.net/commons/images/thumb/4/43/Dota_2_Monster_Hunter_codex_alchemist_gameasset.png/300px-Dota_2_Monster_Hunter_codex_alchemist_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -41,7 +54,6 @@ export const heroes: Hero[] = [
   {
     id: "ancient-apparition",
     name: "Ancient Apparition",
-    image: "https://liquipedia.net/commons/images/thumb/f/ff/Dota_2_Monster_Hunter_codex_ancient_apparition_gameasset.png/300px-Dota_2_Monster_Hunter_codex_ancient_apparition_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Fur", quantity: 1 },
@@ -54,7 +66,6 @@ export const heroes: Hero[] = [
   {
     id: "anti-mage",
     name: "Anti-Mage",
-    image: "https://liquipedia.net/commons/images/thumb/1/10/Dota_2_Monster_Hunter_codex_anti-mage_gameasset.png/300px-Dota_2_Monster_Hunter_codex_anti-mage_gameasset.png",
     rewards: [
       { name: "Monster Fur", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -67,7 +78,6 @@ export const heroes: Hero[] = [
   {
     id: "arc-warden",
     name: "Arc Warden",
-    image: "https://liquipedia.net/commons/images/thumb/3/34/Dota_2_Monster_Hunter_codex_arc_warden_gameasset.png/300px-Dota_2_Monster_Hunter_codex_arc_warden_gameasset.png",
     rewards: [
       { name: "Monster Fur", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -80,7 +90,6 @@ export const heroes: Hero[] = [
   {
     id: "axe",
     name: "Axe",
-    image: "https://liquipedia.net/commons/images/thumb/1/1e/Dota_2_Monster_Hunter_codex_axe_gameasset.png/300px-Dota_2_Monster_Hunter_codex_axe_gameasset.png",
     rewards: [
       { name: "Monster Fur", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -93,7 +102,6 @@ export const heroes: Hero[] = [
   {
     id: "bane",
     name: "Bane",
-    image: "https://liquipedia.net/commons/images/thumb/4/45/Dota_2_Monster_Hunter_codex_bane_gameasset.png/300px-Dota_2_Monster_Hunter_codex_bane_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Fur", quantity: 1 },
@@ -106,7 +114,6 @@ export const heroes: Hero[] = [
   {
     id: "batrider",
     name: "Batrider",
-    image: "https://liquipedia.net/commons/images/thumb/a/a4/Dota_2_Monster_Hunter_codex_batrider_gameasset.png/300px-Dota_2_Monster_Hunter_codex_batrider_gameasset.png",
     rewards: [
       { name: "Monster Fur", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -119,7 +126,6 @@ export const heroes: Hero[] = [
   {
     id: "beastmaster",
     name: "Beastmaster",
-    image: "https://liquipedia.net/commons/images/thumb/a/a1/Dota_2_Monster_Hunter_codex_beastmaster_gameasset.png/300px-Dota_2_Monster_Hunter_codex_beastmaster_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -132,7 +138,6 @@ export const heroes: Hero[] = [
   {
     id: "bloodseeker",
     name: "Bloodseeker",
-    image: "https://liquipedia.net/commons/images/thumb/c/c3/Dota_2_Monster_Hunter_codex_bloodseeker_gameasset.png/300px-Dota_2_Monster_Hunter_codex_bloodseeker_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -145,7 +150,6 @@ export const heroes: Hero[] = [
   {
     id: "bounty-hunter",
     name: "Bounty Hunter",
-    image: "https://liquipedia.net/commons/images/thumb/6/63/Dota_2_Monster_Hunter_codex_bounty_hunter_gameasset.png/300px-Dota_2_Monster_Hunter_codex_bounty_hunter_gameasset.png",
     rewards: [
       { name: "Monster Fur", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -158,7 +162,6 @@ export const heroes: Hero[] = [
   {
     id: "brewmaster",
     name: "Brewmaster",
-    image: "https://liquipedia.net/commons/images/thumb/1/1d/Dota_2_Monster_Hunter_codex_brewmaster_gameasset.png/300px-Dota_2_Monster_Hunter_codex_brewmaster_gameasset.png",
     rewards: [
       { name: "Monster Fur", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -171,7 +174,6 @@ export const heroes: Hero[] = [
   {
     id: "bristleback",
     name: "Bristleback",
-    image: "https://liquipedia.net/commons/images/thumb/b/b0/Dota_2_Monster_Hunter_codex_bristleback_gameasset.png/300px-Dota_2_Monster_Hunter_codex_bristleback_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -184,7 +186,6 @@ export const heroes: Hero[] = [
   {
     id: "broodmother",
     name: "Broodmother",
-    image: "https://liquipedia.net/commons/images/thumb/9/9c/Dota_2_Monster_Hunter_codex_broodmother_gameasset.png/300px-Dota_2_Monster_Hunter_codex_broodmother_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -197,7 +198,6 @@ export const heroes: Hero[] = [
   {
     id: "centaur-warrunner",
     name: "Centaur Warrunner",
-    image: "https://liquipedia.net/commons/images/thumb/0/0f/Dota_2_Monster_Hunter_codex_centaur_warrunner_gameasset.png/300px-Dota_2_Monster_Hunter_codex_centaur_warrunner_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Fur", quantity: 1 },
@@ -210,7 +210,6 @@ export const heroes: Hero[] = [
   {
     id: "chaos-knight",
     name: "Chaos Knight",
-    image: "https://liquipedia.net/commons/images/thumb/1/1d/Dota_2_Monster_Hunter_codex_chaos_knight_gameasset.png/300px-Dota_2_Monster_Hunter_codex_chaos_knight_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Fur", quantity: 1 },
@@ -223,7 +222,6 @@ export const heroes: Hero[] = [
   {
     id: "chen",
     name: "Chen",
-    image: "https://liquipedia.net/commons/images/thumb/3/36/Dota_2_Monster_Hunter_codex_chen_gameasset.png/300px-Dota_2_Monster_Hunter_codex_chen_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Fur", quantity: 1 },
@@ -236,7 +234,6 @@ export const heroes: Hero[] = [
   {
     id: "clinkz",
     name: "Clinkz",
-    image: "https://liquipedia.net/commons/images/thumb/0/06/Dota_2_Monster_Hunter_codex_clinkz_gameasset.png/300px-Dota_2_Monster_Hunter_codex_clinkz_gameasset.png",
     rewards: [
       { name: "Monster Fur", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -249,7 +246,6 @@ export const heroes: Hero[] = [
   {
     id: "clockwerk",
     name: "Clockwerk",
-    image: "https://liquipedia.net/commons/images/thumb/8/80/Dota_2_Monster_Hunter_codex_clockwerk_gameasset.png/300px-Dota_2_Monster_Hunter_codex_clockwerk_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Fur", quantity: 1 },
@@ -262,7 +258,6 @@ export const heroes: Hero[] = [
   {
     id: "crystal-maiden",
     name: "Crystal Maiden",
-    image: "https://liquipedia.net/commons/images/thumb/4/46/Dota_2_Monster_Hunter_codex_crystal_maiden_gameasset.png/300px-Dota_2_Monster_Hunter_codex_crystal_maiden_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -275,7 +270,6 @@ export const heroes: Hero[] = [
   {
     id: "dark-seer",
     name: "Dark Seer",
-    image: "https://liquipedia.net/commons/images/thumb/3/3c/Dota_2_Monster_Hunter_codex_dark_seer_gameasset.png/300px-Dota_2_Monster_Hunter_codex_dark_seer_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -288,7 +282,6 @@ export const heroes: Hero[] = [
   {
     id: "dark-willow",
     name: "Dark Willow",
-    image: "https://liquipedia.net/commons/images/thumb/b/b2/Dota_2_Monster_Hunter_codex_dark_willow_gameasset.png/300px-Dota_2_Monster_Hunter_codex_dark_willow_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -301,7 +294,6 @@ export const heroes: Hero[] = [
   {
     id: "dawnbreaker",
     name: "Dawnbreaker",
-    image: "https://liquipedia.net/commons/images/thumb/3/36/Dota_2_Monster_Hunter_codex_dawnbreaker_gameasset.png/300px-Dota_2_Monster_Hunter_codex_dawnbreaker_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Fur", quantity: 1 },
@@ -314,7 +306,6 @@ export const heroes: Hero[] = [
   {
     id: "dazzle",
     name: "Dazzle",
-    image: "https://liquipedia.net/commons/images/thumb/e/e4/Dota_2_Monster_Hunter_codex_dazzle_gameasset.png/300px-Dota_2_Monster_Hunter_codex_dazzle_gameasset.png",
     rewards: [
       { name: "Monster Fur", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -327,7 +318,6 @@ export const heroes: Hero[] = [
   {
     id: "death-prophet",
     name: "Death Prophet",
-    image: "https://liquipedia.net/commons/images/thumb/4/4a/Dota_2_Monster_Hunter_codex_death_prophet_gameasset.png/300px-Dota_2_Monster_Hunter_codex_death_prophet_gameasset.png",
     rewards: [
       { name: "Monster Fur", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -340,7 +330,6 @@ export const heroes: Hero[] = [
   {
     id: "disruptor",
     name: "Disruptor",
-    image: "https://liquipedia.net/commons/images/thumb/7/7e/Dota_2_Monster_Hunter_codex_disruptor_gameasset.png/300px-Dota_2_Monster_Hunter_codex_disruptor_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Fur", quantity: 1 },
@@ -353,7 +342,6 @@ export const heroes: Hero[] = [
   {
     id: "doom",
     name: "Doom",
-    image: "https://liquipedia.net/commons/images/thumb/5/56/Dota_2_Monster_Hunter_codex_doom_gameasset.png/300px-Dota_2_Monster_Hunter_codex_doom_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Fur", quantity: 1 },
@@ -366,7 +354,6 @@ export const heroes: Hero[] = [
   {
     id: "dragon-knight",
     name: "Dragon Knight",
-    image: "https://liquipedia.net/commons/images/thumb/5/5b/Dota_2_Monster_Hunter_codex_dragon_knight_gameasset.png/300px-Dota_2_Monster_Hunter_codex_dragon_knight_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -379,7 +366,6 @@ export const heroes: Hero[] = [
   {
     id: "drow-ranger",
     name: "Drow Ranger",
-    image: "https://liquipedia.net/commons/images/thumb/f/ff/Dota_2_Monster_Hunter_codex_drow_ranger_gameasset.png/300px-Dota_2_Monster_Hunter_codex_drow_ranger_gameasset.png",
     rewards: [
       { name: "Monster Fur", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -392,7 +378,6 @@ export const heroes: Hero[] = [
   {
     id: "earth-spirit",
     name: "Earth Spirit",
-    image: "https://liquipedia.net/commons/images/thumb/f/ff/Dota_2_Monster_Hunter_codex_earth_spirit_gameasset.png/300px-Dota_2_Monster_Hunter_codex_earth_spirit_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Fur", quantity: 1 },
@@ -405,7 +390,6 @@ export const heroes: Hero[] = [
   {
     id: "earthshaker",
     name: "Earthshaker",
-    image: "https://liquipedia.net/commons/images/thumb/3/35/Dota_2_Monster_Hunter_codex_earthshaker_gameasset.png/300px-Dota_2_Monster_Hunter_codex_earthshaker_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -418,7 +402,6 @@ export const heroes: Hero[] = [
   {
     id: "elder-titan",
     name: "Elder Titan",
-    image: "https://liquipedia.net/commons/images/thumb/4/4c/Dota_2_Monster_Hunter_codex_elder_titan_gameasset.png/300px-Dota_2_Monster_Hunter_codex_elder_titan_gameasset.png",
     rewards: [
       { name: "Monster Fur", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -431,7 +414,6 @@ export const heroes: Hero[] = [
   {
     id: "ember-spirit",
     name: "Ember Spirit",
-    image: "https://liquipedia.net/commons/images/thumb/6/6f/Dota_2_Monster_Hunter_codex_ember_spirit_gameasset.png/300px-Dota_2_Monster_Hunter_codex_ember_spirit_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Fur", quantity: 1 },
@@ -444,7 +426,6 @@ export const heroes: Hero[] = [
   {
     id: "enchantress",
     name: "Enchantress",
-    image: "https://liquipedia.net/commons/images/thumb/8/81/Dota_2_Monster_Hunter_codex_enchantress_gameasset.png/300px-Dota_2_Monster_Hunter_codex_enchantress_gameasset.png",
     rewards: [
       { name: "Monster Fur", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -457,7 +438,6 @@ export const heroes: Hero[] = [
   {
     id: "enigma",
     name: "Enigma",
-    image: "https://liquipedia.net/commons/images/thumb/9/9f/Dota_2_Monster_Hunter_codex_enigma_gameasset.png/300px-Dota_2_Monster_Hunter_codex_enigma_gameasset.png",
     rewards: [
       { name: "Monster Fur", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -470,7 +450,6 @@ export const heroes: Hero[] = [
   {
     id: "faceless-void",
     name: "Faceless Void",
-    image: "https://liquipedia.net/commons/images/thumb/d/df/Dota_2_Monster_Hunter_codex_faceless_void_gameasset.png/300px-Dota_2_Monster_Hunter_codex_faceless_void_gameasset.png",
     rewards: [
       { name: "Monster Fur", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -483,7 +462,6 @@ export const heroes: Hero[] = [
   {
     id: "grimstroke",
     name: "Grimstroke",
-    image: "https://liquipedia.net/commons/images/thumb/8/8a/Dota_2_Monster_Hunter_codex_grimstroke_gameasset.png/300px-Dota_2_Monster_Hunter_codex_grimstroke_gameasset.png",
     rewards: [
       { name: "Monster Fur", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -496,7 +474,6 @@ export const heroes: Hero[] = [
   {
     id: "gyrocopter",
     name: "Gyrocopter",
-    image: "https://liquipedia.net/commons/images/thumb/0/02/Dota_2_Monster_Hunter_codex_gyrocopter_gameasset.png/300px-Dota_2_Monster_Hunter_codex_gyrocopter_gameasset.png",
     rewards: [
       { name: "Monster Fur", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -509,7 +486,6 @@ export const heroes: Hero[] = [
   {
     id: "hoodwink",
     name: "Hoodwink",
-    image: "https://liquipedia.net/commons/images/thumb/1/19/Dota_2_Monster_Hunter_codex_hoodwink_gameasset.png/300px-Dota_2_Monster_Hunter_codex_hoodwink_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -522,7 +498,6 @@ export const heroes: Hero[] = [
   {
     id: "huskar",
     name: "Huskar",
-    image: "https://liquipedia.net/commons/images/thumb/c/c8/Dota_2_Monster_Hunter_codex_huskar_gameasset.png/300px-Dota_2_Monster_Hunter_codex_huskar_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Fur", quantity: 1 },
@@ -535,7 +510,6 @@ export const heroes: Hero[] = [
   {
     id: "invoker",
     name: "Invoker",
-    image: "https://liquipedia.net/commons/images/thumb/d/da/Dota_2_Monster_Hunter_codex_invoker_gameasset.png/300px-Dota_2_Monster_Hunter_codex_invoker_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -548,7 +522,6 @@ export const heroes: Hero[] = [
   {
     id: "io",
     name: "Io",
-    image: "https://liquipedia.net/commons/images/thumb/9/9f/Dota_2_Monster_Hunter_codex_io_gameasset.png/300px-Dota_2_Monster_Hunter_codex_io_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Fur", quantity: 1 },
@@ -561,7 +534,6 @@ export const heroes: Hero[] = [
   {
     id: "jakiro",
     name: "Jakiro",
-    image: "https://liquipedia.net/commons/images/thumb/e/e9/Dota_2_Monster_Hunter_codex_jakiro_gameasset.png/300px-Dota_2_Monster_Hunter_codex_jakiro_gameasset.png",
     rewards: [
       { name: "Monster Fur", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -574,7 +546,6 @@ export const heroes: Hero[] = [
   {
     id: "juggernaut",
     name: "Juggernaut",
-    image: "https://liquipedia.net/commons/images/thumb/9/97/Dota_2_Monster_Hunter_codex_juggernaut_gameasset.png/300px-Dota_2_Monster_Hunter_codex_juggernaut_gameasset.png",
     rewards: [
       { name: "Monster Fur", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -587,7 +558,6 @@ export const heroes: Hero[] = [
   {
     id: "keeper-of-the-light",
     name: "Keeper of the Light",
-    image: "https://liquipedia.net/commons/images/thumb/2/2e/Dota_2_Monster_Hunter_codex_keeper_of_the_light_gameasset.png/300px-Dota_2_Monster_Hunter_codex_keeper_of_the_light_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -600,7 +570,6 @@ export const heroes: Hero[] = [
   {
     id: "kez",
     name: "Kez",
-    image: "https://liquipedia.net/commons/images/thumb/a/a1/Dota_2_Monster_Hunter_codex_kez_gameasset.png/300px-Dota_2_Monster_Hunter_codex_kez_gameasset.png",
     rewards: [
       { name: "Monster Fur", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -613,7 +582,6 @@ export const heroes: Hero[] = [
   {
     id: "kunkka",
     name: "Kunkka",
-    image: "https://liquipedia.net/commons/images/thumb/5/55/Dota_2_Monster_Hunter_codex_kunkka_gameasset.png/300px-Dota_2_Monster_Hunter_codex_kunkka_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -626,7 +594,6 @@ export const heroes: Hero[] = [
   {
     id: "legion-commander",
     name: "Legion Commander",
-    image: "https://liquipedia.net/commons/images/thumb/4/47/Dota_2_Monster_Hunter_codex_legion_commander_gameasset.png/300px-Dota_2_Monster_Hunter_codex_legion_commander_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Fur", quantity: 1 },
@@ -639,7 +606,6 @@ export const heroes: Hero[] = [
   {
     id: "leshrac",
     name: "Leshrac",
-    image: "https://liquipedia.net/commons/images/thumb/c/c1/Dota_2_Monster_Hunter_codex_leshrac_gameasset.png/300px-Dota_2_Monster_Hunter_codex_leshrac_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -652,7 +618,6 @@ export const heroes: Hero[] = [
   {
     id: "lich",
     name: "Lich",
-    image: "https://liquipedia.net/commons/images/thumb/5/58/Dota_2_Monster_Hunter_codex_lich_gameasset.png/300px-Dota_2_Monster_Hunter_codex_lich_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Fur", quantity: 1 },
@@ -665,7 +630,6 @@ export const heroes: Hero[] = [
   {
     id: "lifestealer",
     name: "Lifestealer",
-    image: "https://liquipedia.net/commons/images/thumb/9/9c/Dota_2_Monster_Hunter_codex_lifestealer_gameasset.png/300px-Dota_2_Monster_Hunter_codex_lifestealer_gameasset.png",
     rewards: [
       { name: "Monster Fur", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -678,7 +642,6 @@ export const heroes: Hero[] = [
   {
     id: "lina",
     name: "Lina",
-    image: "https://liquipedia.net/commons/images/thumb/f/f7/Dota_2_Monster_Hunter_codex_lina_gameasset.png/300px-Dota_2_Monster_Hunter_codex_lina_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -691,7 +654,6 @@ export const heroes: Hero[] = [
   {
     id: "lion",
     name: "Lion",
-    image: "https://liquipedia.net/commons/images/thumb/0/09/Dota_2_Monster_Hunter_codex_lion_gameasset.png/300px-Dota_2_Monster_Hunter_codex_lion_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -704,7 +666,6 @@ export const heroes: Hero[] = [
   {
     id: "lone-druid",
     name: "Lone Druid",
-    image: "https://liquipedia.net/commons/images/thumb/b/b8/Dota_2_Monster_Hunter_codex_lone_druid_gameasset.png/300px-Dota_2_Monster_Hunter_codex_lone_druid_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Fur", quantity: 1 },
@@ -717,7 +678,6 @@ export const heroes: Hero[] = [
   {
     id: "luna",
     name: "Luna",
-    image: "https://liquipedia.net/commons/images/thumb/1/1d/Dota_2_Monster_Hunter_codex_luna_gameasset.png/300px-Dota_2_Monster_Hunter_codex_luna_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -730,7 +690,6 @@ export const heroes: Hero[] = [
   {
     id: "lycan",
     name: "Lycan",
-    image: "https://liquipedia.net/commons/images/thumb/a/a1/Dota_2_Monster_Hunter_codex_lycan_gameasset.png/300px-Dota_2_Monster_Hunter_codex_lycan_gameasset.png",
     rewards: [
       { name: "Monster Fur", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -743,7 +702,6 @@ export const heroes: Hero[] = [
   {
     id: "magnus",
     name: "Magnus",
-    image: "https://liquipedia.net/commons/images/thumb/a/ae/Dota_2_Monster_Hunter_codex_magnus_gameasset.png/300px-Dota_2_Monster_Hunter_codex_magnus_gameasset.png",
     rewards: [
       { name: "Monster Fur", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -756,7 +714,6 @@ export const heroes: Hero[] = [
   {
     id: "marci",
     name: "Marci",
-    image: "https://liquipedia.net/commons/images/thumb/7/7d/Dota_2_Monster_Hunter_codex_marci_gameasset.png/300px-Dota_2_Monster_Hunter_codex_marci_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Fur", quantity: 1 },
@@ -769,7 +726,6 @@ export const heroes: Hero[] = [
   {
     id: "mars",
     name: "Mars",
-    image: "https://liquipedia.net/commons/images/thumb/9/96/Dota_2_Monster_Hunter_codex_mars_gameasset.png/300px-Dota_2_Monster_Hunter_codex_mars_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -782,7 +738,6 @@ export const heroes: Hero[] = [
   {
     id: "medusa",
     name: "Medusa",
-    image: "https://liquipedia.net/commons/images/thumb/3/38/Dota_2_Monster_Hunter_codex_medusa_gameasset.png/300px-Dota_2_Monster_Hunter_codex_medusa_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -795,7 +750,6 @@ export const heroes: Hero[] = [
   {
     id: "meepo",
     name: "Meepo",
-    image: "https://liquipedia.net/commons/images/thumb/3/32/Dota_2_Monster_Hunter_codex_meepo_gameasset.png/300px-Dota_2_Monster_Hunter_codex_meepo_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -808,7 +762,6 @@ export const heroes: Hero[] = [
   {
     id: "mirana",
     name: "Mirana",
-    image: "https://liquipedia.net/commons/images/thumb/4/42/Dota_2_Monster_Hunter_codex_mirana_gameasset.png/300px-Dota_2_Monster_Hunter_codex_mirana_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Fur", quantity: 1 },
@@ -821,7 +774,6 @@ export const heroes: Hero[] = [
   {
     id: "monkey-king",
     name: "Monkey King",
-    image: "https://liquipedia.net/commons/images/thumb/2/2d/Dota_2_Monster_Hunter_codex_monkey_king_gameasset.png/300px-Dota_2_Monster_Hunter_codex_monkey_king_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Fur", quantity: 1 },
@@ -834,7 +786,6 @@ export const heroes: Hero[] = [
   {
     id: "morphling",
     name: "Morphling",
-    image: "https://liquipedia.net/commons/images/thumb/2/2f/Dota_2_Monster_Hunter_codex_morphling_gameasset.png/300px-Dota_2_Monster_Hunter_codex_morphling_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -847,7 +798,6 @@ export const heroes: Hero[] = [
   {
     id: "muerta",
     name: "Muerta",
-    image: "https://liquipedia.net/commons/images/thumb/7/7a/Dota_2_Monster_Hunter_codex_muerta_gameasset.png/300px-Dota_2_Monster_Hunter_codex_muerta_gameasset.png",
     rewards: [
       { name: "Monster Fur", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -860,7 +810,6 @@ export const heroes: Hero[] = [
   {
     id: "naga-siren",
     name: "Naga Siren",
-    image: "https://liquipedia.net/commons/images/thumb/b/be/Dota_2_Monster_Hunter_codex_naga_siren_gameasset.png/300px-Dota_2_Monster_Hunter_codex_naga_siren_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -873,7 +822,6 @@ export const heroes: Hero[] = [
   {
     id: "natures-prophet",
     name: "Nature's Prophet",
-    image: "https://liquipedia.net/commons/images/thumb/c/c3/Dota_2_Monster_Hunter_codex_nature%27s_prophet_gameasset.png/300px-Dota_2_Monster_Hunter_codex_nature%27s_prophet_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -886,7 +834,6 @@ export const heroes: Hero[] = [
   {
     id: "necrophos",
     name: "Necrophos",
-    image: "https://liquipedia.net/commons/images/thumb/6/63/Dota_2_Monster_Hunter_codex_necrophos_gameasset.png/300px-Dota_2_Monster_Hunter_codex_necrophos_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Fur", quantity: 1 },
@@ -899,7 +846,6 @@ export const heroes: Hero[] = [
   {
     id: "night-stalker",
     name: "Night Stalker",
-    image: "https://liquipedia.net/commons/images/thumb/8/87/Dota_2_Monster_Hunter_codex_night_stalker_gameasset.png/300px-Dota_2_Monster_Hunter_codex_night_stalker_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -912,7 +858,6 @@ export const heroes: Hero[] = [
   {
     id: "nyx-assassin",
     name: "Nyx Assassin",
-    image: "https://liquipedia.net/commons/images/thumb/c/c1/Dota_2_Monster_Hunter_codex_nyx_assassin_gameasset.png/300px-Dota_2_Monster_Hunter_codex_nyx_assassin_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Fur", quantity: 1 },
@@ -925,7 +870,6 @@ export const heroes: Hero[] = [
   {
     id: "ogre-magi",
     name: "Ogre Magi",
-    image: "https://liquipedia.net/commons/images/thumb/9/90/Dota_2_Monster_Hunter_codex_ogre_magi_gameasset.png/300px-Dota_2_Monster_Hunter_codex_ogre_magi_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Fur", quantity: 1 },
@@ -938,7 +882,6 @@ export const heroes: Hero[] = [
   {
     id: "omniknight",
     name: "Omniknight",
-    image: "https://liquipedia.net/commons/images/thumb/a/a8/Dota_2_Monster_Hunter_codex_omniknight_gameasset.png/300px-Dota_2_Monster_Hunter_codex_omniknight_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Fur", quantity: 1 },
@@ -951,7 +894,6 @@ export const heroes: Hero[] = [
   {
     id: "oracle",
     name: "Oracle",
-    image: "https://liquipedia.net/commons/images/thumb/d/d5/Dota_2_Monster_Hunter_codex_oracle_gameasset.png/300px-Dota_2_Monster_Hunter_codex_oracle_gameasset.png",
     rewards: [
       { name: "Monster Fur", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -964,7 +906,6 @@ export const heroes: Hero[] = [
   {
     id: "outworld-destroyer",
     name: "Outworld Destroyer",
-    image: "https://liquipedia.net/commons/images/thumb/6/61/Dota_2_Monster_Hunter_codex_outworld_destroyer_gameasset.png/300px-Dota_2_Monster_Hunter_codex_outworld_destroyer_gameasset.png",
     rewards: [
       { name: "Monster Fur", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -977,7 +918,6 @@ export const heroes: Hero[] = [
   {
     id: "pangolier",
     name: "Pangolier",
-    image: "https://liquipedia.net/commons/images/thumb/f/ff/Dota_2_Monster_Hunter_codex_pangolier_gameasset.png/300px-Dota_2_Monster_Hunter_codex_pangolier_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Fur", quantity: 1 },
@@ -990,7 +930,6 @@ export const heroes: Hero[] = [
   {
     id: "phantom-assassin",
     name: "Phantom Assassin",
-    image: "https://liquipedia.net/commons/images/thumb/4/46/Dota_2_Monster_Hunter_codex_phantom_assassin_gameasset.png/300px-Dota_2_Monster_Hunter_codex_phantom_assassin_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -1003,7 +942,6 @@ export const heroes: Hero[] = [
   {
     id: "phantom-lancer",
     name: "Phantom Lancer",
-    image: "https://liquipedia.net/commons/images/thumb/1/10/Dota_2_Monster_Hunter_codex_phantom_lancer_gameasset.png/300px-Dota_2_Monster_Hunter_codex_phantom_lancer_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -1016,7 +954,6 @@ export const heroes: Hero[] = [
   {
     id: "phoenix",
     name: "Phoenix",
-    image: "https://liquipedia.net/commons/images/thumb/3/30/Dota_2_Monster_Hunter_codex_phoenix_gameasset.png/300px-Dota_2_Monster_Hunter_codex_phoenix_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Fur", quantity: 1 },
@@ -1029,7 +966,6 @@ export const heroes: Hero[] = [
   {
     id: "primal-beast",
     name: "Primal Beast",
-    image: "https://liquipedia.net/commons/images/thumb/f/f8/Dota_2_Monster_Hunter_codex_primal_beast_gameasset.png/300px-Dota_2_Monster_Hunter_codex_primal_beast_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Fur", quantity: 1 },
@@ -1042,7 +978,6 @@ export const heroes: Hero[] = [
   {
     id: "puck",
     name: "Puck",
-    image: "https://liquipedia.net/commons/images/thumb/8/86/Dota_2_Monster_Hunter_codex_puck_gameasset.png/300px-Dota_2_Monster_Hunter_codex_puck_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Fur", quantity: 1 },
@@ -1055,7 +990,6 @@ export const heroes: Hero[] = [
   {
     id: "pudge",
     name: "Pudge",
-    image: "https://liquipedia.net/commons/images/thumb/9/98/Dota_2_Monster_Hunter_codex_pudge_gameasset.png/300px-Dota_2_Monster_Hunter_codex_pudge_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Fur", quantity: 1 },
@@ -1068,7 +1002,6 @@ export const heroes: Hero[] = [
   {
     id: "pugna",
     name: "Pugna",
-    image: "https://liquipedia.net/commons/images/thumb/9/96/Dota_2_Monster_Hunter_codex_pugna_gameasset.png/300px-Dota_2_Monster_Hunter_codex_pugna_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -1081,7 +1014,6 @@ export const heroes: Hero[] = [
   {
     id: "queen-of-pain",
     name: "Queen of Pain",
-    image: "https://liquipedia.net/commons/images/thumb/1/11/Dota_2_Monster_Hunter_codex_queen_of_pain_gameasset.png/300px-Dota_2_Monster_Hunter_codex_queen_of_pain_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Fur", quantity: 1 },
@@ -1094,7 +1026,6 @@ export const heroes: Hero[] = [
   {
     id: "razor",
     name: "Razor",
-    image: "https://liquipedia.net/commons/images/thumb/1/1c/Dota_2_Monster_Hunter_codex_razor_gameasset.png/300px-Dota_2_Monster_Hunter_codex_razor_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Fur", quantity: 1 },
@@ -1107,7 +1038,6 @@ export const heroes: Hero[] = [
   {
     id: "riki",
     name: "Riki",
-    image: "https://liquipedia.net/commons/images/thumb/d/d4/Dota_2_Monster_Hunter_codex_riki_gameasset.png/300px-Dota_2_Monster_Hunter_codex_riki_gameasset.png",
     rewards: [
       { name: "Monster Fur", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -1120,7 +1050,6 @@ export const heroes: Hero[] = [
   {
     id: "ringmaster",
     name: "Ringmaster",
-    image: "https://liquipedia.net/commons/images/thumb/d/da/Dota_2_Monster_Hunter_codex_ringmaster_gameasset.png/300px-Dota_2_Monster_Hunter_codex_ringmaster_gameasset.png",
     rewards: [
       { name: "Monster Fur", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -1133,7 +1062,6 @@ export const heroes: Hero[] = [
   {
     id: "rubick",
     name: "Rubick",
-    image: "https://liquipedia.net/commons/images/thumb/4/4a/Dota_2_Monster_Hunter_codex_rubick_gameasset.png/300px-Dota_2_Monster_Hunter_codex_rubick_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Fur", quantity: 1 },
@@ -1146,7 +1074,6 @@ export const heroes: Hero[] = [
   {
     id: "sand-king",
     name: "Sand King",
-    image: "https://liquipedia.net/commons/images/thumb/f/f9/Dota_2_Monster_Hunter_codex_sand_king_gameasset.png/300px-Dota_2_Monster_Hunter_codex_sand_king_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Fur", quantity: 1 },
@@ -1159,7 +1086,6 @@ export const heroes: Hero[] = [
   {
     id: "shadow-demon",
     name: "Shadow Demon",
-    image: "https://liquipedia.net/commons/images/thumb/9/9d/Dota_2_Monster_Hunter_codex_shadow_demon_gameasset.png/300px-Dota_2_Monster_Hunter_codex_shadow_demon_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -1172,7 +1098,6 @@ export const heroes: Hero[] = [
   {
     id: "shadow-fiend",
     name: "Shadow Fiend",
-    image: "https://liquipedia.net/commons/images/thumb/5/5d/Dota_2_Monster_Hunter_codex_shadow_fiend_gameasset.png/300px-Dota_2_Monster_Hunter_codex_shadow_fiend_gameasset.png",
     rewards: [
       { name: "Monster Fur", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -1185,7 +1110,6 @@ export const heroes: Hero[] = [
   {
     id: "shadow-shaman",
     name: "Shadow Shaman",
-    image: "https://liquipedia.net/commons/images/thumb/8/84/Dota_2_Monster_Hunter_codex_shadow_shaman_gameasset.png/300px-Dota_2_Monster_Hunter_codex_shadow_shaman_gameasset.png",
     rewards: [
       { name: "Monster Fur", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -1198,7 +1122,6 @@ export const heroes: Hero[] = [
   {
     id: "silencer",
     name: "Silencer",
-    image: "https://liquipedia.net/commons/images/thumb/3/34/Dota_2_Monster_Hunter_codex_silencer_gameasset.png/300px-Dota_2_Monster_Hunter_codex_silencer_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -1211,7 +1134,6 @@ export const heroes: Hero[] = [
   {
     id: "skywrath-mage",
     name: "Skywrath Mage",
-    image: "https://liquipedia.net/commons/images/thumb/b/b6/Dota_2_Monster_Hunter_codex_skywrath_mage_gameasset.png/300px-Dota_2_Monster_Hunter_codex_skywrath_mage_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Fur", quantity: 1 },
@@ -1224,7 +1146,6 @@ export const heroes: Hero[] = [
   {
     id: "slardar",
     name: "Slardar",
-    image: "https://liquipedia.net/commons/images/thumb/8/85/Dota_2_Monster_Hunter_codex_slardar_gameasset.png/300px-Dota_2_Monster_Hunter_codex_slardar_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -1237,7 +1158,6 @@ export const heroes: Hero[] = [
   {
     id: "slark",
     name: "Slark",
-    image: "https://liquipedia.net/commons/images/thumb/0/01/Dota_2_Monster_Hunter_codex_slark_gameasset.png/300px-Dota_2_Monster_Hunter_codex_slark_gameasset.png",
     rewards: [
       { name: "Monster Fur", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -1250,7 +1170,6 @@ export const heroes: Hero[] = [
   {
     id: "snapfire",
     name: "Snapfire",
-    image: "https://liquipedia.net/commons/images/thumb/b/bf/Dota_2_Monster_Hunter_codex_snapfire_gameasset.png/300px-Dota_2_Monster_Hunter_codex_snapfire_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -1263,7 +1182,6 @@ export const heroes: Hero[] = [
   {
     id: "sniper",
     name: "Sniper",
-    image: "https://liquipedia.net/commons/images/thumb/2/23/Dota_2_Monster_Hunter_codex_sniper_gameasset.png/300px-Dota_2_Monster_Hunter_codex_sniper_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Fur", quantity: 1 },
@@ -1276,7 +1194,6 @@ export const heroes: Hero[] = [
   {
     id: "spectre",
     name: "Spectre",
-    image: "https://liquipedia.net/commons/images/thumb/6/60/Dota_2_Monster_Hunter_codex_spectre_gameasset.png/300px-Dota_2_Monster_Hunter_codex_spectre_gameasset.png",
     rewards: [
       { name: "Monster Fur", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -1289,7 +1206,6 @@ export const heroes: Hero[] = [
   {
     id: "spirit-breaker",
     name: "Spirit Breaker",
-    image: "https://liquipedia.net/commons/images/thumb/e/e6/Dota_2_Monster_Hunter_codex_spirit_breaker_gameasset.png/300px-Dota_2_Monster_Hunter_codex_spirit_breaker_gameasset.png",
     rewards: [
       { name: "Monster Fur", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -1302,7 +1218,6 @@ export const heroes: Hero[] = [
   {
     id: "storm-spirit",
     name: "Storm Spirit",
-    image: "https://liquipedia.net/commons/images/thumb/e/ee/Dota_2_Monster_Hunter_codex_storm_spirit_gameasset.png/300px-Dota_2_Monster_Hunter_codex_storm_spirit_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -1315,7 +1230,6 @@ export const heroes: Hero[] = [
   {
     id: "sven",
     name: "Sven",
-    image: "https://liquipedia.net/commons/images/thumb/0/00/Dota_2_Monster_Hunter_codex_sven_gameasset.png/300px-Dota_2_Monster_Hunter_codex_sven_gameasset.png",
     rewards: [
       { name: "Monster Fur", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -1328,7 +1242,6 @@ export const heroes: Hero[] = [
   {
     id: "techies",
     name: "Techies",
-    image: "https://liquipedia.net/commons/images/thumb/e/e7/Dota_2_Monster_Hunter_codex_techies_gameasset.png/300px-Dota_2_Monster_Hunter_codex_techies_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Fur", quantity: 1 },
@@ -1341,7 +1254,6 @@ export const heroes: Hero[] = [
   {
     id: "templar-assassin",
     name: "Templar Assassin",
-    image: "https://liquipedia.net/commons/images/thumb/d/dd/Dota_2_Monster_Hunter_codex_templar_assassin_gameasset.png/300px-Dota_2_Monster_Hunter_codex_templar_assassin_gameasset.png",
     rewards: [
       { name: "Monster Fur", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -1354,7 +1266,6 @@ export const heroes: Hero[] = [
   {
     id: "terrorblade",
     name: "Terrorblade",
-    image: "https://liquipedia.net/commons/images/thumb/4/48/Dota_2_Monster_Hunter_codex_terrorblade_gameasset.png/300px-Dota_2_Monster_Hunter_codex_terrorblade_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -1367,7 +1278,6 @@ export const heroes: Hero[] = [
   {
     id: "tidehunter",
     name: "Tidehunter",
-    image: "https://liquipedia.net/commons/images/thumb/7/73/Dota_2_Monster_Hunter_codex_tidehunter_gameasset.png/300px-Dota_2_Monster_Hunter_codex_tidehunter_gameasset.png",
     rewards: [
       { name: "Monster Fur", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -1380,7 +1290,6 @@ export const heroes: Hero[] = [
   {
     id: "timbersaw",
     name: "Timbersaw",
-    image: "https://liquipedia.net/commons/images/thumb/5/57/Dota_2_Monster_Hunter_codex_timbersaw_gameasset.png/300px-Dota_2_Monster_Hunter_codex_timbersaw_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Fur", quantity: 1 },
@@ -1393,7 +1302,6 @@ export const heroes: Hero[] = [
   {
     id: "tinker",
     name: "Tinker",
-    image: "https://liquipedia.net/commons/images/thumb/3/31/Dota_2_Monster_Hunter_codex_tinker_gameasset.png/300px-Dota_2_Monster_Hunter_codex_tinker_gameasset.png",
     rewards: [
       { name: "Monster Fur", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -1406,7 +1314,6 @@ export const heroes: Hero[] = [
   {
     id: "tiny",
     name: "Tiny",
-    image: "https://liquipedia.net/commons/images/thumb/d/df/Dota_2_Monster_Hunter_codex_tiny_gameasset.png/300px-Dota_2_Monster_Hunter_codex_tiny_gameasset.png",
     rewards: [
       { name: "Monster Fur", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -1419,7 +1326,6 @@ export const heroes: Hero[] = [
   {
     id: "treant-protector",
     name: "Treant Protector",
-    image: "https://liquipedia.net/commons/images/thumb/f/f0/Dota_2_Monster_Hunter_codex_treant_protector_gameasset.png/300px-Dota_2_Monster_Hunter_codex_treant_protector_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Fur", quantity: 1 },
@@ -1432,7 +1338,6 @@ export const heroes: Hero[] = [
   {
     id: "troll-warlord",
     name: "Troll Warlord",
-    image: "https://liquipedia.net/commons/images/thumb/8/8d/Dota_2_Monster_Hunter_codex_troll_warlord_gameasset.png/300px-Dota_2_Monster_Hunter_codex_troll_warlord_gameasset.png",
     rewards: [
       { name: "Monster Fur", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -1445,7 +1350,6 @@ export const heroes: Hero[] = [
   {
     id: "tusk",
     name: "Tusk",
-    image: "https://liquipedia.net/commons/images/thumb/b/b1/Dota_2_Monster_Hunter_codex_tusk_gameasset.png/300px-Dota_2_Monster_Hunter_codex_tusk_gameasset.png",
     rewards: [
       { name: "Monster Fur", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -1458,7 +1362,6 @@ export const heroes: Hero[] = [
   {
     id: "underlord",
     name: "Underlord",
-    image: "https://liquipedia.net/commons/images/thumb/e/ea/Dota_2_Monster_Hunter_codex_underlord_gameasset.png/300px-Dota_2_Monster_Hunter_codex_underlord_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Fur", quantity: 1 },
@@ -1471,7 +1374,6 @@ export const heroes: Hero[] = [
   {
     id: "undying",
     name: "Undying",
-    image: "https://liquipedia.net/commons/images/thumb/8/84/Dota_2_Monster_Hunter_codex_undying_gameasset.png/300px-Dota_2_Monster_Hunter_codex_undying_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Fur", quantity: 1 },
@@ -1484,7 +1386,6 @@ export const heroes: Hero[] = [
   {
     id: "ursa",
     name: "Ursa",
-    image: "https://liquipedia.net/commons/images/thumb/a/a1/Dota_2_Monster_Hunter_codex_ursa_gameasset.png/300px-Dota_2_Monster_Hunter_codex_ursa_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Fur", quantity: 1 },
@@ -1497,7 +1398,6 @@ export const heroes: Hero[] = [
   {
     id: "vengeful-spirit",
     name: "Vengeful Spirit",
-    image: "https://liquipedia.net/commons/images/thumb/9/92/Dota_2_Monster_Hunter_codex_vengeful_spirit_gameasset.png/300px-Dota_2_Monster_Hunter_codex_vengeful_spirit_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -1510,7 +1410,6 @@ export const heroes: Hero[] = [
   {
     id: "venomancer",
     name: "Venomancer",
-    image: "https://liquipedia.net/commons/images/thumb/c/c3/Dota_2_Monster_Hunter_codex_venomancer_gameasset.png/300px-Dota_2_Monster_Hunter_codex_venomancer_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -1523,7 +1422,6 @@ export const heroes: Hero[] = [
   {
     id: "viper",
     name: "Viper",
-    image: "https://liquipedia.net/commons/images/thumb/6/67/Dota_2_Monster_Hunter_codex_viper_gameasset.png/300px-Dota_2_Monster_Hunter_codex_viper_gameasset.png",
     rewards: [
       { name: "Monster Fur", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -1536,7 +1434,6 @@ export const heroes: Hero[] = [
   {
     id: "visage",
     name: "Visage",
-    image: "https://liquipedia.net/commons/images/thumb/f/fb/Dota_2_Monster_Hunter_codex_visage_gameasset.png/300px-Dota_2_Monster_Hunter_codex_visage_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -1549,7 +1446,6 @@ export const heroes: Hero[] = [
   {
     id: "void-spirit",
     name: "Void Spirit",
-    image: "https://liquipedia.net/commons/images/thumb/d/d6/Dota_2_Monster_Hunter_codex_void_spirit_gameasset.png/300px-Dota_2_Monster_Hunter_codex_void_spirit_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -1562,7 +1458,6 @@ export const heroes: Hero[] = [
   {
     id: "warlock",
     name: "Warlock",
-    image: "https://liquipedia.net/commons/images/thumb/0/02/Dota_2_Monster_Hunter_codex_warlock_gameasset.png/300px-Dota_2_Monster_Hunter_codex_warlock_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Fur", quantity: 1 },
@@ -1575,7 +1470,6 @@ export const heroes: Hero[] = [
   {
     id: "weaver",
     name: "Weaver",
-    image: "https://liquipedia.net/commons/images/thumb/3/3c/Dota_2_Monster_Hunter_codex_weaver_gameasset.png/300px-Dota_2_Monster_Hunter_codex_weaver_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -1588,7 +1482,6 @@ export const heroes: Hero[] = [
   {
     id: "windranger",
     name: "Windranger",
-    image: "https://liquipedia.net/commons/images/thumb/6/60/Dota_2_Monster_Hunter_codex_windranger_gameasset.png/300px-Dota_2_Monster_Hunter_codex_windranger_gameasset.png",
     rewards: [
       { name: "Monster Fur", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -1601,7 +1494,6 @@ export const heroes: Hero[] = [
   {
     id: "winter-wyvern",
     name: "Winter Wyvern",
-    image: "https://liquipedia.net/commons/images/thumb/e/e3/Dota_2_Monster_Hunter_codex_winter_wyvern_gameasset.png/300px-Dota_2_Monster_Hunter_codex_winter_wyvern_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -1614,7 +1506,6 @@ export const heroes: Hero[] = [
   {
     id: "witch-doctor",
     name: "Witch Doctor",
-    image: "https://liquipedia.net/commons/images/thumb/a/a1/Dota_2_Monster_Hunter_codex_witch_doctor_gameasset.png/300px-Dota_2_Monster_Hunter_codex_witch_doctor_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -1627,7 +1518,6 @@ export const heroes: Hero[] = [
   {
     id: "wraith-king",
     name: "Wraith King",
-    image: "https://liquipedia.net/commons/images/thumb/4/45/Dota_2_Monster_Hunter_codex_wraith_king_gameasset.png/300px-Dota_2_Monster_Hunter_codex_wraith_king_gameasset.png",
     rewards: [
       { name: "Monster Fur", quantity: 1 },
       { name: "Monster Claws", quantity: 1 },
@@ -1640,7 +1530,6 @@ export const heroes: Hero[] = [
   {
     id: "zeus",
     name: "Zeus",
-    image: "https://liquipedia.net/commons/images/thumb/9/9a/Dota_2_Monster_Hunter_codex_zeus_gameasset.png/300px-Dota_2_Monster_Hunter_codex_zeus_gameasset.png",
     rewards: [
       { name: "Monster Essence", quantity: 1 },
       { name: "Monster Fur", quantity: 1 },
@@ -1653,41 +1542,45 @@ export const heroes: Hero[] = [
   {
     id: "radiant-creeps",
     name: "Radiant Creeps",
-    image: "https://liquipedia.net/commons/images/thumb/0/0a/Dota_2_Monster_Hunter_codex_radiant_creep_gameasset.png/300px-Dota_2_Monster_Hunter_codex_radiant_creep_gameasset.png",
-    rewards: [
-    ],
+    rewards: [],
     skin: null,
   },
   {
     id: "dire-creeps",
     name: "Dire Creeps",
-    image: "https://liquipedia.net/commons/images/thumb/c/c6/Dota_2_Monster_Hunter_codex_dire_creep_gameasset.png/300px-Dota_2_Monster_Hunter_codex_dire_creep_gameasset.png",
-    rewards: [
-    ],
+    rewards: [],
     skin: null,
   },
   {
     id: "courier",
     name: "Courier",
-    image: "https://liquipedia.net/commons/images/thumb/7/77/Dota_2_Monster_Hunter_codex_courier_gameasset.png/300px-Dota_2_Monster_Hunter_codex_courier_gameasset.png",
-    rewards: [
-    ],
+    rewards: [],
     skin: null,
   },
   {
     id: "tormentor",
     name: "Tormentor",
-    image: "https://liquipedia.net/commons/images/thumb/7/7b/Dota_2_Monster_Hunter_codex_tormentor_gameasset.png/300px-Dota_2_Monster_Hunter_codex_tormentor_gameasset.png",
-    rewards: [
-    ],
+    rewards: [],
     skin: null,
   },
   {
     id: "roshan",
     name: "Roshan",
-    image: "https://liquipedia.net/commons/images/thumb/0/07/Dota_2_Monster_Hunter_codex_roshan_gameasset.png/300px-Dota_2_Monster_Hunter_codex_roshan_gameasset.png",
-    rewards: [
-    ],
+    rewards: [],
     skin: null,
   },
 ];
+
+export const heroes: Hero[] = heroData.map((hero) => {
+  const heroImageBase = hero.skin ? `${hero.name} ${hero.skin}` : hero.name;
+  const heroImageName = heroImageOverrides[hero.id] ?? slugify(heroImageBase);
+
+  return {
+    ...hero,
+    image: `/images/heroes/${heroImageName}.png`,
+    rewards: hero.rewards.map((reward) => ({
+      ...reward,
+      image: `/images/materials/${slugify(reward.name)}.svg`,
+    })),
+  };
+});

@@ -32,7 +32,7 @@ export function HeroList({ heroes, completedIds, onToggle }: Props) {
                 src={hero.image}
                 alt={hero.name}
                 fill
-                className="object-cover"
+                className="object-contain p-1"
                 sizes="48px"
                 priority
               />

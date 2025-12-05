@@ -33,7 +33,7 @@ export function HeroGrid({ heroes, completedIds, onToggle }: Props) {
                 src={hero.image}
                 alt={hero.name}
                 fill
-                className="object-cover"
+                className="object-contain p-1"
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 priority
               />
