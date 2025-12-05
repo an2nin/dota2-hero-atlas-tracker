@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Dota 2 Hero Atlas Tracker
+
+Track your Dota 2 hero atlas progress. Mark heroes as completed, filter by status or rewards, and keep everything persisted locally so you can pick up where you left off.
+
+## Features
+- Hero grid with completion toggles and progress stats
+- Filters for completed/pending heroes, search by name/id, and reward-based filtering
+- Local persistence via zustand + localStorage (no account needed)
+- Lightweight UI built with Next.js App Router, Tailwind CSS v4, and `lucide-react` icons
+
+## Tech Stack
+- Next.js 16 (App Router) with TypeScript
+- Tailwind CSS v4
+- Zustand with `persist` for client-side state
+- Deployed-friendly static assets in `public/`
 
 ## Getting Started
+Prerequisites: Node 18+ and npm.
 
-First, run the development server:
-
+Install dependencies:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Run the development server:
+```bash
+npm run dev
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Open http://localhost:3000 to view the app.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Scripts
+- `npm run dev` — start the dev server
+- `npm run lint` — run ESLint checks
+- `npm run build` — create a production build
+- `npm run start` — serve the production build
 
-## Learn More
+## Project Structure
+- `app/` — App Router entrypoint (`layout.tsx` shell, `page.tsx` UI)
+- `app/_components/` — UI components for the hero tracker
+- `app/_constants/` — hero data and material metadata
+- `app/_store/` — zustand stores (hero completion and UI filters)
+- `public/` — static assets served at `/`
 
-To learn more about Next.js, take a look at the following resources:
+## State & Data
+- Hero list, rewards, and images live in `app/_constants`.
+- Completion state and UI filters persist in localStorage with migrations via `zustand/persist`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Contributing
+Contributions are welcome! Please see `CONTRIBUTING.md` for setup, coding style, and pull request guidance.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## License
+Released under the MIT License. See `LICENSE` for details.
