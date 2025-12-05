@@ -61,23 +61,19 @@ export function HeroGrid({ heroes, completedIds, onToggle, showRewards }: Props)
               <h2 className="truncate text-sm font-semibold">{hero.name}</h2>
             </div>
             {showRewards && hero.rewards.length > 0 && (
-              <div className="flex w-full flex-wrap gap-2">
+              <div className="flex w-full flex-wrap justify-center gap-2">
                 {hero.rewards.map((reward) => (
                   <div
                     key={`${hero.id}-${reward.name}`}
-                    className="flex items-center gap-2 rounded-full bg-zinc-100 px-2 py-1 text-xs text-zinc-700 ring-1 ring-zinc-200 dark:bg-zinc-800 dark:text-zinc-200 dark:ring-zinc-700"
+                    className="flex items-center justify-center rounded-full bg-zinc-100 p-1 text-xs text-zinc-700 ring-1 ring-zinc-200 dark:bg-zinc-800 dark:text-zinc-200 dark:ring-zinc-700"
                   >
                     <Image
                       src={reward.image}
                       alt={reward.name}
-                      width={24}
-                      height={24}
-                      className="h-5 w-5 object-contain"
+                      width={16}
+                      height={16}
+                      className="h-4 w-4 object-contain"
                     />
-                    <span className="whitespace-nowrap font-semibold">{reward.quantity}x</span>
-                    <span className="whitespace-nowrap text-[11px] font-medium text-zinc-600 dark:text-zinc-300">
-                      {reward.name}
-                    </span>
                   </div>
                 ))}
               </div>
