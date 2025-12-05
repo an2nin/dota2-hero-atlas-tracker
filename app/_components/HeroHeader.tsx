@@ -1,6 +1,6 @@
 'use client';
 
-import { Eraser, RotateCcw } from 'lucide-react';
+import { Eraser } from 'lucide-react';
 
 type Props = {
   completedCount: number;

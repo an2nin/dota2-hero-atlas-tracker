@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 
 import { HeroControls } from "./_components/HeroControls";
 import { HeroGrid } from "./_components/HeroGrid";
@@ -12,7 +12,6 @@ import { useUiStore } from "./_store/useUiStore";
 
 export default function Home() {
   const [search, setSearch] = useState("");
-  const [hydrated, setHydrated] = useState(false);
 
   const heroStore = useHeroStore(state => state);
   const uiStore = useUiStore(state => state);
@@ -20,11 +19,7 @@ export default function Home() {
   const { heroes, completedIds, toggleCompletion, resetProgress, hasHydrated: heroHasHydrated } = heroStore;
   const { filter, viewMode, setFilter, setViewMode, hasHydrated: uiHasHydrated } = uiStore;
 
-  useEffect(() => {
-    if (heroHasHydrated && uiHasHydrated) {
-      setHydrated(true);
-    }
-  }, [uiHasHydrated, heroHasHydrated]);
+  const hydrated = heroHasHydrated && uiHasHydrated;
 
   const completedCount = useMemo(
     () =>
