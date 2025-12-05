@@ -9,10 +9,9 @@ type Props = {
   heroes: Hero[];
   completedIds: Record<string, boolean>;
   onToggle: (id: string) => void;
-  showRewards: boolean;
 };
 
-export function HeroGrid({ heroes, completedIds, onToggle, showRewards }: Props) {
+export function HeroGrid({ heroes, completedIds, onToggle }: Props) {
   return (
     <section className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5">
       {heroes.map((hero) => {
@@ -60,7 +59,7 @@ export function HeroGrid({ heroes, completedIds, onToggle, showRewards }: Props)
             <div className="flex w-full items-center justify-between gap-2">
               <h2 className="truncate text-sm font-semibold">{hero.name}</h2>
             </div>
-            {showRewards && hero.rewards.length > 0 && (
+            {hero.rewards.length > 0 && (
               <div className="flex w-full flex-wrap justify-center gap-2">
                 {hero.rewards.map((reward) => (
                   <div

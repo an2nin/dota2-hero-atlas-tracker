@@ -19,10 +19,8 @@ export default function Home() {
   const { heroes, completedIds, toggleCompletion, resetProgress, hasHydrated: heroHasHydrated } = heroStore;
   const {
     filter,
-    viewMode,
     rewardFilters,
     setFilter,
-    setViewMode,
     toggleRewardFilter,
     clearRewardFilters,
     hasHydrated: uiHasHydrated,
@@ -98,7 +96,6 @@ export default function Home() {
 
             <HeroControls
               filter={filter}
-              viewMode={viewMode}
               search={search}
               selectedRewards={rewardFilters}
               availableRewards={rewardOptions}
@@ -106,14 +103,12 @@ export default function Home() {
               onSetFilter={setFilter}
               onToggleReward={toggleRewardFilter}
               onClearRewards={clearRewardFilters}
-              onSetViewMode={setViewMode}
             />
 
             <HeroGrid
               heroes={filteredHeroes}
               completedIds={completedIds}
               onToggle={toggleCompletion}
-              showRewards={viewMode === "detailed"}
             />
           </>
         ) : <HeroLoading />}
