@@ -20,9 +20,11 @@ export default function Home() {
   const {
     filter,
     rewardFilters,
+    advancedFiltersEnabled,
     setFilter,
     toggleRewardFilter,
     clearRewardFilters,
+    toggleAdvancedFilters,
     hasHydrated: uiHasHydrated,
   } = uiStore;
 
@@ -98,11 +100,13 @@ export default function Home() {
               filter={filter}
               search={search}
               selectedRewards={rewardFilters}
+              advancedFiltersEnabled={advancedFiltersEnabled}
               availableRewards={rewardOptions}
               onSearchChange={setSearch}
               onSetFilter={setFilter}
               onToggleReward={toggleRewardFilter}
               onClearRewards={clearRewardFilters}
+              onToggleAdvancedFilters={toggleAdvancedFilters}
             />
 
             <HeroGrid

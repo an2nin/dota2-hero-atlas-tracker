@@ -10,11 +10,13 @@ export type Filter = "all" | "completed" | "pending";
 type UiState = {
   filter: Filter;
   rewardFilters: string[];
+  advancedFiltersEnabled: boolean;
   hasHydrated: boolean;
   setHasHydrated: (hasHydrated: boolean) => void;
   setFilter: (filter: Filter) => void;
   toggleRewardFilter: (rewardName: string) => void;
   clearRewardFilters: () => void;
+  toggleAdvancedFilters: () => void;
 };
 
 const fallbackStorage: StateStorage = {
@@ -28,6 +30,7 @@ export const useUiStore = create<UiState>()(
     (set) => ({
       filter: "all",
       rewardFilters: [],
+      advancedFiltersEnabled: true,
       hasHydrated: false,
       setHasHydrated: (hasHydrated) => set({ hasHydrated }),
       setFilter: (filter) => set({ filter }),
@@ -41,16 +44,25 @@ export const useUiStore = create<UiState>()(
           };
         }),
       clearRewardFilters: () => set({ rewardFilters: [] }),
+      toggleAdvancedFilters: () =>
+        set((state) => {
+          const nextEnabled = !state.advancedFiltersEnabled;
+          return {
+            advancedFiltersEnabled: nextEnabled,
+            rewardFilters: nextEnabled ? state.rewardFilters : [],
+          };
+        }),
     }),
     {
       name: "hero-atlas-ui",
-      version: 4,
+      version: 5,
       storage: createJSONStorage(() =>
         typeof window !== "undefined" ? localStorage : fallbackStorage,
       ),
       partialize: (state) => ({
         filter: state.filter,
         rewardFilters: state.rewardFilters,
+        advancedFiltersEnabled: state.advancedFiltersEnabled,
       }),
       onRehydrateStorage: () => (state) => state?.setHasHydrated(true),
       migrate: (state) => {
@@ -62,7 +74,15 @@ export const useUiStore = create<UiState>()(
         const filter = validFilters.includes(state.filter as Filter)
           ? (state.filter as Filter)
           : "all";
-        return { filter, rewardFilters };
+        const advancedFiltersEnabled =
+          typeof state.advancedFiltersEnabled === "boolean"
+            ? state.advancedFiltersEnabled
+            : true;
+        return {
+          filter,
+          rewardFilters: advancedFiltersEnabled ? rewardFilters : [],
+          advancedFiltersEnabled,
+        };
       },
     },
   ),
