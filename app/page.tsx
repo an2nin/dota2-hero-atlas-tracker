@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 
 import { HeroControls } from "./_components/HeroControls";
 import { HeroGrid } from "./_components/HeroGrid";
@@ -9,7 +10,7 @@ import { HeroLoading } from "./_components/HeroLoading";
 import { getMaterialRarity, type MaterialRarity } from "./_constants/materials";
 import { useHeroStore } from "./_store/useHeroStore";
 import { useUiStore } from "./_store/useUiStore";
-import { Github } from "lucide-react";
+import { Github, Package } from "lucide-react";
 
 export default function Home() {
   const [search, setSearch] = useState("");
@@ -90,7 +91,14 @@ export default function Home() {
       <main className="mx-auto flex w-full max-w-5xl flex-col gap-8">
         {hydrated ? (
           <>
-            <div className="flex justify-end">
+            <div className="flex flex-wrap justify-end gap-3">
+              <Link
+                href="/materials"
+                className="inline-flex items-center gap-2 self-start rounded-full border border-emerald-200/80 bg-emerald-50 px-3.5 py-2 text-sm font-semibold text-emerald-800 shadow-sm transition hover:-translate-y-0.5 hover:bg-emerald-100 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500 dark:border-emerald-700/50 dark:bg-emerald-950/50 dark:text-emerald-100 dark:hover:bg-emerald-900"
+              >
+                <Package className="h-4 w-4" aria-hidden />
+                Materials tracker
+              </Link>
               <a
                 href="https://github.com/an2nin/dota2-hero-atlas-tracker"
                 target="_blank"
