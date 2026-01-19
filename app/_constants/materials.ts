@@ -19,14 +19,36 @@ const rareSet = new Set([
   "large elder dragon gem",
   "wyvern gem",
   "warped bone",
-  "wraped bone",
   "sinister cloth",
-  "devil's blight",
+  "devils blight",
 ].map(normalize));
+
+const uncommonSet = new Set([
+  "odogaron sinew",
+  "odogaron hardfang",
+  "odogaron scale",
+  "zinogre electrofur",
+  "zinogre deathly shocker",
+  "zinogre cortex",
+  "rathalos carapace",
+  "rathalos wing",
+  "rathalos tail",
+  "kirin thunderhorn",
+  "kirin hide",
+  "kirin mane",
+  "ancient bone",
+  "kestodon shell",
+  "bullfango head",
+  "large barrel",
+  "gunpowder",
+  "iron ore",
+].map(normalize));
+
 
 export function getMaterialRarity(name: string): MaterialRarity {
   const normalized = normalize(name);
   if (commonSet.has(normalized)) return "common";
   if (rareSet.has(normalized)) return "rare";
-  return "uncommon";
+  if (uncommonSet.has(normalized)) return "uncommon";
+  throw new Error(`Unknown material: ${name}`);
 }
