@@ -60,12 +60,6 @@ const commonSet = new Set(commonMaterials.map(normalize));
 const uncommonSet = new Set(uncommonMaterials.map(normalize));
 const rareSet = new Set(rareMaterials.map(normalize));
 
-const rarityOrder: Record<MaterialRarity, number> = {
-  common: 0,
-  uncommon: 1,
-  rare: 2,
-};
-
 export const materialsCatalog: MaterialDefinition[] = [
   ...commonMaterials.map((name) => ({
     name,
@@ -82,12 +76,7 @@ export const materialsCatalog: MaterialDefinition[] = [
     rarity: "rare" as const,
     image: `/images/materials/${slugify(name)}.svg`,
   })),
-].sort((a, b) => {
-  if (rarityOrder[a.rarity] !== rarityOrder[b.rarity]) {
-    return rarityOrder[a.rarity] - rarityOrder[b.rarity];
-  }
-  return a.name.localeCompare(b.name);
-});
+];
 
 
 export function getMaterialRarity(name: string): MaterialRarity {
